@@ -400,24 +400,40 @@ Column 0.1                                  base cost below 0.14
 - Uses the column of base cost / 40 for effects without magnitude (Paralyze,
   Silence, Invisibility, Water Breathing, ...), duration only
 - Uses magnitude from column 1 for Damage effects and keeps their duration
-- Does NOT tier Fire, Frost and Shock Damage, Poison, effects without duration
-  or multi-effect potions
+- Does NOT tier Fire, Frost and Shock Damage, Poison, effects without duration,
+  multi-effect potions or potions with a magnitude range
 - Does NOT change potion value
 
 ------------------------------------------------------------
 
 ## R3 - Spells Compensation.omwscripts
 
-Converts buyable spells to the effect base costs. Durations
-scale with the base cost change when the result is a whole number of seconds.
-Stored costs are rescaled by the engine cost formula.
+Converts player spells (bought, or added by a book, dialogue or script) to the
+spell effect base costs the game has at startup, so they keep their value.
+Works with any spell effect rebalance mod. With vanilla base costs nothing
+changes.
+
+- Multiplies the duration by the base cost change when it is a whole factor and
+  the result is a whole number of seconds (Feather 1 -> 0.1: 10s -> 100s)
+- Keeps the duration when it is not (Fire Damage 5 -> 8, 3s x 1/2 = 1.5s)
+- Rescales the stored cost of non-autocalc spells by the engine cost formula
+- Does NOT change autocalc spells beyond the duration (the engine prices them)
+- Covers 688 spells of vanilla, Tamriel Data and Tamriel Rebuilt
 
 ------------------------------------------------------------
 
 ## R3 - Spells Rounding.omwscripts
 
-Rounds buyable spell magnitude ranges to 1 or multiples of 5. Stored costs are
-rescaled by the engine cost formula.
+Rounds the magnitude ranges of player spells (bought, or added by a book,
+dialogue or script), so every range end is 1 or a multiple of 5.
+
+- Rounds each end of a ranged magnitude: 1 stays 1, 2 becomes 1, 3 and 4
+  become 5, 5 and above go to the nearest multiple of 5 (5-11 -> 5-10, 2-20 ->
+  1-20, 10-24 -> 10-25)
+- Does NOT change fixed magnitudes, durations or effects without magnitude
+- Rescales the stored cost of non-autocalc spells by the engine cost formula
+- Works with or without R3 - Spells Compensation, in any order
+- Covers 688 spells of vanilla, Tamriel Data and Tamriel Rebuilt
 
 ------------------------------------------------------------
 

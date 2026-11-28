@@ -30,6 +30,8 @@ local function onContentFilesLoaded()
             local effects = potion.effects
             if not grade or #effects ~= 1 then return end
             local e = effects[1]
+            -- Potions with a magnitude range (min ~= max) are left as they are.
+            if e.magnitudeMin ~= e.magnitudeMax then return end
             local effectId = tostring(e.id):lower()
             local effect = content.magicEffects.records[effectId]
             if not effect then return end
