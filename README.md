@@ -1,13 +1,29 @@
 # Remastered Rebalance Redux
 
-A rebalance of Morrowind for OpenMW.
+A rebalance of Morrowind for OpenMW, split into small plugins.
+
+| Plugin                         | Type | What it does                                                    |
+|--------------------------------|------|-----------------------------------------------------------------|
+| R3 - Core                      | Lua  | Changes game settings, skills, spell costs, prices and names    |
+| R3 - Core - Crime              | ESP  | Changes the guard greeting and the Morag Tong writ script       |
+| R3 - Core - Merchant Creatures | ESP  | Lowers the gold of two merchant creatures                       |
+| R3 - Potions Tiering           | Lua  | Sets graded potions to a magnitude and duration table           |
+| R3 - Spells Compensation       | Lua  | Adjusts player spell durations and costs to the spell costs     |
+| R3 - Spells Rounding           | Lua  | Rounds player spell magnitude ranges to 1 or multiples of 5     |
+
+- Allows any combination of plugins (none needs another to load)
+- Allows turning off every R3 - Core change in Options > Scripts > R3 - Core,
+  with Vanilla and Rebalance presets
+- Works with vanilla, other rebalance mods, Tamriel Data and Tamriel Rebuilt
+  (Potions Tiering, Spells Compensation and Spells Rounding read records and
+  base costs from the game)
+- Keeps the R3 - Core changes Lua cannot make in two ESPs
 
 ------------------------------------------------------------
 
 ## R3 - Core.omwscripts
 
-Sets game settings and records at startup. Every change can be turned off in
-Options > Scripts > R3 - Core. Restart the game to apply.
+Settings are in Options > Scripts > R3 - Core. Restart the game to apply.
 
 ```
 Presets                                     Preset (Vanilla, Rebalance)
@@ -37,9 +53,6 @@ All settings are on by default. Movement Speed defaults to +25%, Merchant Gold
 Reset to Month. Choosing a preset sets every setting at once: Rebalance to
 these defaults, Vanilla to off (Movement Speed Vanilla, Merchant Gold Reset
 Day).
-
-Records Lua cannot change are in two complementary ESP plugins:
-R3 - Core - Crime.esp and R3 - Core - Merchant Creatures.esp.
 
 ### Health
 
@@ -441,30 +454,30 @@ dialogue or script), so every range end is 1 or a multiple of 5.
 
 ```
 R3 - Core.omwscripts
-R3 - Spells Compensation.omwscripts
-R3 - Spells Rounding.omwscripts
-R3 - Potions Tiering.omwscripts
 R3 - Core - Crime.esp
 R3 - Core - Merchant Creatures.esp
+R3 - Potions Tiering.omwscripts
+R3 - Spells Compensation.omwscripts
+R3 - Spells Rounding.omwscripts
 ```
-- R3 - Spells Compensation and R3 - Spells Rounding cover the buyable spells of
-  vanilla, Tamriel Data and Tamriel Rebuilt.
-- R3 - Potions Tiering covers potions with a grade suffix (_b, _c, _s, _q, _e).
-- R3 - Spells Compensation and R3 - Potions Tiering log a warning when R3 - Core
-  loads after them.
+
+- Load R3 - Potions Tiering and R3 - Spells Compensation after R3 - Core and
+  after any other Lua mod that changes spell effect base costs (both log a
+  warning when R3 - Core loads after them)
+- R3 - Spells Rounding and the ESPs work in any position
 
 ------------------------------------------------------------
 
 ## Requirements
 
 - OpenMW with the openmw.content Lua package (development builds, written
-  against Lua API revision 166). Not for the original Morrowind engine.
-- Morrowind, Tribunal and Bloodmoon. Tamriel Data and Tamriel Rebuilt are
-  optional.
+  against Lua API revision 166). Not for the original Morrowind engine
+- Morrowind, Tribunal and Bloodmoon
+- Tamriel Data and Tamriel Rebuilt are optional
 
 ------------------------------------------------------------
 
 ## Installation
 
-Add the mod folder as a data path (or install it with Mod Organizer 2) and
-enable the plugins you want, in the load order above.
+- Add the mod folder as a data path, or install it with Mod Organizer 2
+- Enable the plugins you want, in the load order above
