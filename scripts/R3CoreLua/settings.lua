@@ -6,10 +6,6 @@ local M = {
     WALK_SPEED = 'walkSpeed',
     BARTER_RESET = 'barterReset',
     HIDE_NO_CHARGE = 'hideNoChargeMessage',
-    -- Value groups in data.lua with a Yes/No setting. The setting key is the
-    -- group key.
-    TOGGLES = { 'health', 'skills', 'travel', 'crime', 'pickpocket', 'locks', 'openSpells',
-        'traps', 'weakerPotions', 'masterApparatus', 'noRecharge', 'selfEnchant', 'shields' },
 }
 -- Settings page headings, in page order (README order). Each heading is one
 -- settings group (storage section `key`); `name` is its l10n key.
@@ -20,10 +16,28 @@ M.CATEGORIES = {
     { key = 'SettingsR3CoreCrime', name = 'cat_crime', settings = { 'crime' } },
     { key = 'SettingsR3CoreThievery', name = 'cat_thievery',
         settings = { 'pickpocket', 'locks', 'openSpells', 'traps' } },
-    { key = 'SettingsR3CoreAlchemy', name = 'cat_alchemy', settings = { 'weakerPotions', 'masterApparatus' } },
+    { key = 'SettingsR3CoreAlchemy', name = 'cat_alchemy', settings = { 'weakerPotions', 'masterApparatus', 'potionNames' } },
     { key = 'SettingsR3CoreEnchanting', name = 'cat_enchanting', settings = { 'noRecharge', 'selfEnchant', M.HIDE_NO_CHARGE } },
-    { key = 'SettingsR3CoreMagic', name = 'cat_magic', settings = { M.BASE_COSTS, 'shields' } },
+    { key = 'SettingsR3CoreMagic', name = 'cat_magic', settings = { M.BASE_COSTS, 'shields', 'spellNames' } },
 }
+-- Presets group, first on the page. Choosing a preset sets every setting above:
+-- Rebalance = the defaults, Vanilla = off (or the vanilla choice).
+M.PRESET_GROUP = 'SettingsR3CorePresets'
+M.PRESET = 'preset'
+M.PRESETS = { 'vanilla', 'rebalance' }
+M.PRESET_DEFAULT = 'rebalance'
+-- Vanilla value of the settings that are not Yes/No (all others: false).
+M.VANILLA = { [M.WALK_SPEED] = 'vanilla', [M.BARTER_RESET] = 'day' }
+-- Yes/No value groups (data.GROUPS keys): every setting on the page except the
+-- special ones below.
+local SPECIAL = { [M.BASE_COSTS] = true, [M.WALK_SPEED] = true, [M.BARTER_RESET] = true,
+    [M.HIDE_NO_CHARGE] = true }
+M.TOGGLES = {}
+for _, c in ipairs(M.CATEGORIES) do
+    for _, key in ipairs(c.settings) do
+        if not SPECIAL[key] then M.TOGGLES[#M.TOGGLES + 1] = key end
+    end
+end
 -- Setting key -> storage section.
 M.SECTION = {}
 for _, c in ipairs(M.CATEGORIES) do

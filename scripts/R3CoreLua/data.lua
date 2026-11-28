@@ -69,12 +69,13 @@ M.EFFECTS = {
 
 
 
--- Value groups, README section in brackets. Groups listed in settings.TOGGLES
+-- Value groups, README section in brackets. Groups on the settings page
 -- have a Yes/No menu setting (default Yes); off leaves the records as the load
 -- order provides them. The other groups always apply.
 -- Tables per group: gmsts (id -> value), skills (id -> { attribute, skillGain }),
 -- effects (id -> base cost), spells / enchantments (id -> { cost, [charge],
--- effects per index }), books / apparatuses (id -> value).
+-- effects per index }), books / apparatuses (id -> value), potionNames
+-- (id -> name, skipped when the potion is not loaded).
 M.GROUPS = {
     { -- [Health]
         key = "health",
@@ -169,6 +170,10 @@ M.GROUPS = {
             ["apparatus_sm_retort_01"] = 5000,  -- Secret Master's Retort
         },
     },
+    { -- [Alchemy]
+        key = "potionNames",
+        potionNames = require('scripts.R3CoreLua.potionnames'),
+    },
     { -- [Enchant]
         key = "noRecharge",
         gmsts = {
@@ -186,6 +191,10 @@ M.GROUPS = {
         gmsts = {
             fElementalShieldMult = 1,
         },
+    },
+    { -- [Magic]
+        key = "spellNames",
+        spellNames = require('scripts.R3CoreLua.spellnames'),
     },
     { -- [Magic]
         key = "slowfall",

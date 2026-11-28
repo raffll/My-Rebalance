@@ -1,7 +1,8 @@
-# Remastered Rebalance Redux - Rounding
+# Remastered Rebalance Redux - Spells Rounding
 
-Rounds the magnitude ranges of buyable spells at startup, so every range end
-is 1 or a multiple of 5. Works with or without R3 - Spells, in any load order.
+Rounds the magnitude ranges of player spells at startup, so every range end is 1
+or a multiple of 5. Works with or without R3 - Spells Compensation, in any load
+order.
 
 ------------------------------------------------------------
 
@@ -47,13 +48,15 @@ Fixed costs never go below 1.
 
 ## Spells
 
-Buyable spells only: spells sold by a spell merchant in the Tamriel Rebuilt load
-order (vanilla, Tamriel Data, Tamriel Rebuilt, Project Cyrodiil, Skyrim: Home of
-the Nords).
+Spells the player can get: sold by a spell merchant, or added by a book,
+dialogue or mwscript (quest rewards, shrines, items), in the Tamriel Rebuilt
+load order (vanilla, Tamriel Data, Tamriel Rebuilt, Project Cyrodiil, Skyrim:
+Home of the Nords). Powers, abilities and spells added only by Lua scripts are
+not included.
 
 ------------------------------------------------------------
 
 ## Usage
 
-No settings: enable `R3 - Rounding.omwscripts` in the content list to apply, disable it
-to turn it off. Changes apply at startup.
+No settings: enable `R3 - Spells Rounding.omwscripts` in the content list to
+apply, disable it to turn it off. Changes apply at startup.

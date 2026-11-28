@@ -3,7 +3,7 @@
 
 Lists every spell flagged PC_START_SPELL in the full TR load order (later files
 win) and its engine cost with vanilla base costs and with R3 base costs (after
-the R3 - Spells duration conversion, rules in
+the R3 - Spells Compensation duration conversion, rules in
 .kiro/steering/spell-conversion-rules.md). Spells outside 5-30 get two
 propositions: change duration, or change magnitude. Writes
 docs/Starting-Spells-Proposition.md.
@@ -238,7 +238,7 @@ def main() -> int:
         "- **By duration**: proposition that changes only duration (whole seconds,",
         "  at least 1s) to reach the nearest bound; magnitude kept.",
         "- **By magnitude**: proposition that changes only magnitude to reach the",
-        "  nearest bound; ranges rounded to 1 or multiples of 5 (R3 - Rounding rule);",
+        "  nearest bound; ranges rounded to 1 or multiples of 5 (R3 - Spells Rounding rule);",
         "  duration kept.",
         "- `n/a`: the effect has no duration (or no magnitude) to change.",
         "",
@@ -248,7 +248,7 @@ def main() -> int:
         "",
         f"## R3 base costs ({r3_out} out of range)",
         "",
-        "With R3 - Spells: R3 base costs and its duration conversion applied first.",
+        "With R3 - Spells Compensation: R3 base costs and its duration conversion applied first.",
         "",
     ] + table(r3_rows)
 
@@ -291,7 +291,7 @@ def main() -> int:
         "R3 base costs. First row of each group = old R3 choice where it fits",
         "(Skylamp's Shadow); old R3's Weariness costs 1 unedited and Tap Energy has no",
         "Absorb Fatigue substitute in range, so those groups list the closest roles.",
-        "R3 column: after the R3 - Spells conversion (new values in brackets).",
+        "R3 column: after the R3 - Spells Compensation conversion (new values in brackets).",
         "",
         sub_line(sub_head),
         "|" + "|".join(("-" * (w[i] + 1) + ":") if i in sub_right else ("-" * (w[i] + 2))

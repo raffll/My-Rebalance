@@ -1,5 +1,5 @@
 -- Vanilla base costs of the effects R3 - Core changes. Hand-maintained.
--- Buyable spells were authored against these; R3 - Spells compares them with
+-- Spells were authored against these; R3 - Spells Compensation compares them with
 -- the base cost the game has at startup (R3 - Core or any other source).
 local M = {}
 M.VANILLA = {

@@ -1,11 +1,11 @@
-# Remastered Rebalance Redux - Potions
+# Remastered Rebalance Redux - Potions Tiering
 
 Sets graded potions (Bargain, Cheap, Standard, Quality, Exclusive) to fixed
 magnitude/duration tiers at startup. The tier column comes from the effect base
 cost loaded at that moment, so results follow whatever the load order provides.
 With R3 - Core enabled before this plugin and its base cost toggle on, the R3
 base costs are used; otherwise the vanilla ones. A warning is logged when
-R3 - Core loads after R3 - Potions.
+R3 - Core loads after R3 - Potions Tiering.
 
 ------------------------------------------------------------
 
@@ -61,16 +61,7 @@ Potion value is not changed.
 
 ------------------------------------------------------------
 
-## Names
-
-Old R3 potion names for 46 potions (`scripts/R3PotionsLua/names.lua`), e.g.
-`Bargain Potion of Fire Shield` -> `Bargain Fire Shield`,
-`Standard Fortify Fatigue Potion` -> `Standard Fortify Fatigue`,
-`Potion of Detect Enchantments` -> `Potion of Detect Enchantment`.
-
-------------------------------------------------------------
-
 ## Usage
 
-No settings: enable `R3 - Potions.omwscripts` in the content list to apply, disable it
-to turn it off. Changes apply at startup.
+No settings: enable `R3 - Potions Tiering.omwscripts` in the content list to
+apply, disable it to turn it off. Changes apply at startup.

@@ -1,4 +1,5 @@
--- Potion renames from the old R3 ESP (id -> name).
+-- Potion renames from the old R3 ESP (id -> name). Applied by R3 - Core
+-- (Alchemy > Potion Names). Missing ids (Tamriel Data not loaded) are skipped.
 return {
     ["p_detect_enchantment_s"] = "Potion of Detect Enchantment",
     ["p_fire_shield_b"] = "Bargain Fire Shield",

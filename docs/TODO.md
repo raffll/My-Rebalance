@@ -3,7 +3,7 @@
 Five plugins were removed from the mod until they are ported. Their JSON and
 ESP files are in git history on branch `3.0`: the four main plugins up to
 `3ad4af2`, Morag Tong Polished up to `2a19792`. Their old READMEs, with every
-value, are kept in `docs/todo/`. Port each one as a Lua plugin where the API
+value, are kept in `docs/TODO/`. Port each one as a Lua plugin where the API
 allows it following `.kiro/steering/mod-rules.md`
 (one `LOAD:` script, `onContentFilesLoaded`, `pcall` per record, one log line).
 
@@ -21,13 +21,14 @@ birthsigns.
 
 19 enchanting records (vanilla and Tamriel Data scrolls and item enchantments)
 kept in line with the spell changes (new magnitudes and durations).
-Reference: `docs/todo/R3 - Enchantments.md`.
+Reference: `docs/TODO/R3 - Enchantments.md`.
 
 - API: `content.enchantments` exists, so this can be ported now.
 - Depends on the spell effect base costs. The values assume the R3 base costs,
   so apply them only when R3 - Core's base cost toggle is on, or better, compute
-  them like R3 - Spells does: factor = vanilla base cost / base cost in the game
-  (`scripts/R3SpellsLua/vanilla.lua`), so Core off changes nothing.
+  them like R3 - Spells Compensation does: factor = vanilla base cost / base
+  cost in the game (`scripts/R3SpellsLua/vanilla.lua`), so Core off changes
+  nothing.
 - Decide: a fixed value table (as the ESP) or a rule (dynamic, covers other
   mods' enchantments like Spells does for buyable spells).
 - Tamriel Data records only when Tamriel Data is loaded (skip missing ids).
@@ -37,7 +38,7 @@ Reference: `docs/todo/R3 - Enchantments.md`.
 ## R3 - Factions
 
 11 factions with changed rank requirements.
-Reference: `docs/todo/R3 - Factions.md`.
+Reference: `docs/TODO/R3 - Factions.md`.
 
 - API: `content.factions` exists, so this can be ported now.
 - Masters in the old ESP: Morrowind, Tribunal, Bloodmoon, Tamriel Data and
@@ -50,7 +51,7 @@ Reference: `docs/todo/R3 - Factions.md`.
 
 8 creatures with more magicka, so they can cast their spells at the new base
 costs (for example the flame and frost atronachs and the Ascended Sleeper).
-Reference: `docs/todo/R3 - Creatures.md`.
+Reference: `docs/TODO/R3 - Creatures.md`.
 
 - API: blocked. `openmw.content` has no creature records. Options: wait for the
   API, or add the values with a local script (not at load time), or keep a
@@ -63,7 +64,7 @@ Reference: `docs/todo/R3 - Creatures.md`.
 ## R3 - Races & Birthsigns
 
 8 races and 10 birthsigns rebalanced, plus 29 new `raffll_*` ability spells.
-Reference: `docs/todo/R3 - Races & Birthsigns.md`.
+Reference: `docs/TODO/R3 - Races & Birthsigns.md`.
 
 - API: `content.races` and `content.spells` exist; birthsigns do not, so the
   birthsign half is blocked. Check whether race records expose their spell list
@@ -77,14 +78,15 @@ Reference: `docs/todo/R3 - Races & Birthsigns.md`.
 
 ## R3 - Optional - Morag Tong Polished
 
-Compatibility patch for the Morag Tong Polished mod: the `R3 - Crime` writ
-script (`BILL_MT_calc_legit_kills`, bounty removed per writ 1080 -> 6000) plus
-the Neloth writ (`CS_WritNeloth`). Reference:
-`docs/todo/R3 - Optional - Morag Tong Polished.md`.
+Compatibility patch for the Morag Tong Polished mod: the `R3 - Core - Crime`
+writ script (`BILL_MT_calc_legit_kills`, bounty removed per writ 1080 -> 6000)
+plus the Neloth writ (`CS_WritNeloth`). Reference: `docs/TODO/R3 - Optional -
+Morag Tong Polished.md`.
 
 - API: blocked. Lua cannot change mwscript, so it stays an ESP.
-- It replaces the same script as `R3 - Crime.esp`; it must load after it, or
-  become an alternative version of `R3 - Crime` for Morag Tong Polished users.
+- It replaces the same script as `R3 - Core - Crime.esp`; it must load after it,
+  or become an alternative version of `R3 - Core - Crime` for Morag Tong
+  Polished users.
 - The old ESP and JSON were in `optional/` (git history).
 
 ------------------------------------------------------------
@@ -93,7 +95,7 @@ the Neloth writ (`CS_WritNeloth`). Reference:
 
 `main` (commit `8af8af0`) had hand-edited spells and potions in ESPs. 3.0 uses
 rules instead, so these are not carried over and most are not wanted. The full
-list, with what 3.0 gives instead, is in `docs/todo/Main-Hand-Changes.md`:
+list, with what 3.0 gives instead, is in `docs/TODO/Main-Hand-Changes.md`:
 
 - Starting spells: main swapped four (Detect Creature, Exhausting Touch, Feet of
   Notorgo, Shield). Lua could do it (spell records have a starter flag).
@@ -107,9 +109,6 @@ list, with what 3.0 gives instead, is in `docs/todo/Main-Hand-Changes.md`:
 
 ## Tools and docs when a plugin returns
 
-- Add its section to `README.md` (repo root) and write the README by
-  hand (Lua plugin READMEs are hand-written).
-- Remove the matching `docs/todo/` file, and the old generator in `tools/`
-  (`gen_enchantments.py`, `gen_factions.py`, `gen_creatures.py`,
-  `gen_races.py`, `gen_optional.py`) once nothing needs it. They are no longer run by
-  `gen_all.py` or checked by `check_readme_coverage.py`.
+- Add its section to `README.md` (repo root), written by hand.
+- Remove the matching `docs/TODO/` file. The old README generators were
+  removed (git history has them).

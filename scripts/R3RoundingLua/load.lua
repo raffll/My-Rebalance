@@ -1,4 +1,4 @@
--- Rounds the magnitude ranges of buyable spells at startup (old R3 rule).
+-- Rounds the magnitude ranges of player spells (spells.lua) at startup (old R3 rule).
 -- Rules: .kiro/steering/spell-rounding-rules.md
 --
 -- Ranged magnitude (min ~= max): each end becomes 1 or a multiple of 5.
@@ -9,7 +9,7 @@ local content = require('openmw.content')
 local spells = require('scripts.R3RoundingLua.spells')
 
 local function log(fmt, ...)
-    print(('[R3 - Rounding] ' .. fmt):format(...))
+    print(('[R3 - Spells Rounding] ' .. fmt):format(...))
 end
 
 -- 1 stays 1; below 5 goes to 1 (1-2) or 5 (3-4); otherwise nearest multiple of 5.

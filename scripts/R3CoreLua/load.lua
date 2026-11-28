@@ -1,6 +1,7 @@
 -- Applies the R3 - Core values at startup (absolute values from data.lua).
--- Creature gold (R3 - Merchants.esp), the Morag Tong writ script and the guard
--- greeting (R3 - Crime.esp) are not reachable from Lua.
+-- Creature merchant gold (R3 - Core - Merchant Creatures.esp), the Morag Tong
+-- writ script and the guard greeting (R3 - Core - Crime.esp) are not reachable
+-- from Lua.
 local content = require('openmw.content')
 local storage = require('openmw.storage')
 local data = require('scripts.R3CoreLua.data')
@@ -100,6 +101,19 @@ local function applyGroup(g)
             rec.value = v
         end)
     end
+    local function rename(store, kind, names)
+        for id, name in pairs(names) do
+            try(kind, id, function()
+                local rec = store.records[id]
+                if rec and rec.name ~= name then
+                    rec.name = name
+                    applied = applied + 1
+                end
+            end)
+        end
+    end
+    if g.potionNames then rename(content.potions, 'potion', g.potionNames) end
+    if g.spellNames then rename(content.spells, 'spell', g.spellNames) end
     if g.apparatuses then
         apply(content.apparatuses, 'apparatus', g.apparatuses, function(rec, v)
             rec.value = v

@@ -19,13 +19,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # plugin JSON  ->  README
 PAIRS = [
-    ("R3 - Crime.json", os.path.join("docs", "R3 - Core.md")),
-    ("R3 - Merchants.json", os.path.join("docs", "R3 - Core.md")),
+    ("R3 - Core - Crime.json", "README.md"),
+    ("R3 - Core - Merchant Creatures.json", "README.md"),
 ]
 
 # Record types we expect NOT to appear by id in a README (structural/header
 # records tes3conv emits that carry no balance data). Reported separately.
-SKIP_TYPES = {"Header", "TES3"}
+SKIP_TYPES = {"Header", "TES3", "Dialogue"}  # Dialogue: topic header of its DialogueInfo
 
 
 def token(o: dict):

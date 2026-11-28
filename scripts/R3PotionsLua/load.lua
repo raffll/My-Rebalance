@@ -1,13 +1,12 @@
 -- Sets graded single-effect potions to the R3 potion tiers at startup,
--- using the effect base costs from the loaded content files, and applies the
--- R3 potion names (names.lua).
+-- using the effect base costs from the loaded content files. Potion names are
+-- set by R3 - Core (Alchemy > Potion Names).
 local content = require('openmw.content')
 local core = require('openmw.core')
 local tiers = require('scripts.R3PotionsLua.tiers')
-local names = require('scripts.R3PotionsLua.names')
 
 local function log(fmt, ...)
-    print(('[R3 - Potions] ' .. fmt):format(...))
+    print(('[R3 - Potions Tiering] ' .. fmt):format(...))
 end
 
 -- Tiers follow the effect base cost, which R3 - Core sets. Warn when it is enabled
@@ -15,9 +14,9 @@ end
 local function warnIfCoreLater()
     pcall(function()
         local files = core.contentFiles
-        local c, s = files.indexOf('R3 - Core.omwscripts'), files.indexOf('R3 - Potions.omwscripts')
+        local c, s = files.indexOf('R3 - Core.omwscripts'), files.indexOf('R3 - Potions Tiering.omwscripts')
         if c and s and c > s then
-            log('WARNING: R3 - Core.omwscripts loads after R3 - Potions.omwscripts; move it before')
+            log('WARNING: R3 - Core.omwscripts loads after R3 - Potions Tiering.omwscripts; move it before')
         end
     end)
 end
@@ -52,15 +51,7 @@ local function onContentFilesLoaded()
             log('%s: %s', tostring(potion.id), tostring(err))
         end
     end
-    local renamed = 0
-    for id, name in pairs(names) do
-        local potion = content.potions.records[id]
-        if potion and potion.name ~= name then
-            potion.name = name
-            renamed = renamed + 1
-        end
-    end
-    log('%d potions tiered, %d renamed, %d failed', changed, renamed, failed)
+    log('%d potions tiered, %d failed', changed, failed)
 end
 
 return {

@@ -1,8 +1,8 @@
--- Converts buyable spells to the effect base costs the game has at startup.
+-- Converts player spells (spells.lua) to the effect base costs the game has at startup.
 -- Rules: .kiro/steering/spell-conversion-rules.md
 --
 -- The base costs are not set here: R3 - Core sets them (menu toggle) or they stay
--- vanilla. Buyable spells were authored against vanilla, so per effect:
+-- vanilla. These spells were authored against vanilla, so per effect:
 -- factor = vanilla base cost (vanilla.lua) / base cost in the game.
 -- Factor 1 (Core off or absent) changes nothing.
 -- 1. Whole change (base cost x or / a whole number) and duration x factor is a
@@ -18,7 +18,6 @@ local content = require('openmw.content')
 local core = require('openmw.core')
 local vanilla = require('scripts.R3SpellsLua.vanilla')
 local spells = require('scripts.R3SpellsLua.spells')
-local names = require('scripts.R3SpellsLua.names')
 
 -- Whole when the base cost change is a whole multiple either way:
 -- 1 -> 0.1 (x10) and 40 -> 80 (x2) are whole, 5 -> 8 (x1.6) is not.
@@ -32,11 +31,8 @@ local function isClean(x)
     return math.abs(x - math.floor(x + 0.5)) < 1e-4
 end
 
--- Spells logged before/after as a check.
-local REFERENCE = { 'resist magicka', 't_com_des_icebolt', 't_com_ilu_paralysis' }
-
 local function log(fmt, ...)
-    print(('[R3 - Spells] ' .. fmt):format(...))
+    print(('[R3 - Spells Compensation] ' .. fmt):format(...))
 end
 
 local function near(a, b)
@@ -67,35 +63,19 @@ local function spellCost(list)
     return total
 end
 
-local function describe(spell)
-    local parts = {}
-    for _, e in ipairs(spell.effects) do
-        parts[#parts + 1] = ('%s %d-%d/%ds'):format(tostring(e.id), e.magnitudeMin, e.magnitudeMax, e.duration)
-    end
-    return ('%s, cost %d%s'):format(table.concat(parts, ' + '), spell.cost, spell.isAutocalc and ' (autocalc)' or '')
-end
-
-local function show(tag)
-    for _, id in ipairs(REFERENCE) do
-        local s = content.spells.records[id]
-        if s then log('%s %s: %s', tag, id, describe(s)) end
-    end
-end
-
 -- R3 - Core sets the base costs when it runs before this script. Warn when it is
 -- enabled after this plugin: the spells would then be left unconverted.
 local function warnIfCoreLater()
     pcall(function()
         local files = core.contentFiles
-        local c, s = files.indexOf('R3 - Core.omwscripts'), files.indexOf('R3 - Spells.omwscripts')
+        local c, s = files.indexOf('R3 - Core.omwscripts'), files.indexOf('R3 - Spells Compensation.omwscripts')
         if c and s and c > s then
-            log('WARNING: R3 - Core.omwscripts loads after R3 - Spells.omwscripts; move it before')
+            log('WARNING: R3 - Core.omwscripts loads after R3 - Spells Compensation.omwscripts; move it before')
         end
     end)
 end
 local function onContentFilesLoaded()
     warnIfCoreLater()
-    show('before')
 
     -- Factor = vanilla base cost / base cost in the game, per effect.
     local oldBase, factor = {}, {}
@@ -153,16 +133,7 @@ local function onContentFilesLoaded()
             log('%s: %s', id, tostring(err))
         end
     end
-    local renamed = 0
-    for id, name in pairs(names) do
-        local spell = content.spells.records[id]
-        if spell and spell.name ~= name then
-            spell.name = name
-            renamed = renamed + 1
-        end
-    end
-    show('after')
-    log('%d spells converted, %d costs compensated, %d renamed, %d failed', converted, priced, renamed, failed)
+    log('%d spells converted, %d costs compensated, %d failed', converted, priced, failed)
 end
 
 return {

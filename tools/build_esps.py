@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """Build all ESPs from their JSON sources, on demand.
 
-Converts every `R3 - *.json` in the workspace root (and optionally the
-`optional/` folder) to a matching `.esp` using tes3conv.
+Converts every `R3 - *.json` in the workspace root to a matching `.esp` using
+tes3conv.
 
 tes3conv syntax: `tes3conv <input> <output> --overwrite`
 (`--overwrite` writes without making numbered backups).
 
 Usage:
   python tools/build_esps.py
-  python tools/build_esps.py --optional          # also build optional/ ESPs
   python tools/build_esps.py --tes3conv <path>   # override exe path
 """
 from __future__ import annotations
@@ -51,8 +50,6 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Build all R3 ESPs from JSON.")
     ap.add_argument("--tes3conv", default=DEFAULT_TES3CONV,
                     help="Path to tes3conv.exe")
-    ap.add_argument("--optional", action="store_true",
-                    help="Also build the ESPs in the optional/ folder")
     args = ap.parse_args()
 
     exe = args.tes3conv
@@ -61,8 +58,6 @@ def main() -> int:
         return 1
 
     targets = sorted(glob.glob("R3 - *.json"))
-    if args.optional:
-        targets += sorted(glob.glob(os.path.join("optional", "R3 - *.json")))
 
     if not targets:
         print("No R3 - *.json files found.", file=sys.stderr)
