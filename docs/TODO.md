@@ -26,12 +26,12 @@ Reference: `docs/TODO/R3 - Enchantments.md`.
 
 - API: `content.enchantments` exists, so this can be ported now.
 - Depends on the spell effect base costs. The values assume the R3 base costs,
-  so apply them only when R3 - Core's base cost toggle is on, or better, compute
+  so apply them only when Rebalanced Spell Costs is on, or better, compute
   them like R3 - Spells Compensation does: factor = vanilla base cost / base
   cost in the game (`scripts/R3SpellsLua/vanilla.lua`), so Core off changes
   nothing.
 - Decide: a fixed value table (as the ESP) or a rule (dynamic, covers other
-  mods' enchantments like Spells does for buyable spells).
+  mods' enchantments like Spells Compensation does for player spells).
 - Tamriel Data records only when Tamriel Data is loaded (skip missing ids).
 
 ------------------------------------------------------------
@@ -46,7 +46,7 @@ Reference: `docs/TODO/R3 - Creatures.md`.
   API, or add the values with a local script (not at load time), or keep a
   small ESP for this one.
 - Only needed when R3 - Core's base costs are on. If it stays an ESP it cannot
-  follow the toggle; a Lua version can.
+  follow the setting; a Lua version can.
 
 ------------------------------------------------------------
 
@@ -89,9 +89,10 @@ list, with what 3.0 gives instead, is in `docs/TODO/Main-Hand-Changes.md`:
 - Starting spells: main swapped four (Detect Creature, Exhausting Touch, Feet of
   Notorgo, Shield). Lua could do it (spell records have a starter flag).
 - 99 spells where main's magnitude, duration or range differ from the 3.0 rule
-  (37 of them not in the buyable list).
+  (counted against the old buyable list, before book, dialogue and script
+  spells were added).
 - 10 spells switched between autocalc and a fixed cost.
-- 3 spell renames not in `names.lua`.
+- 3 spell renames not in Core's Spell Names.
 - 6 multi-effect potions tiered by hand (the tier rule skips them).
 
 ------------------------------------------------------------

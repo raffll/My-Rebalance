@@ -161,11 +161,15 @@ local function onContentFilesLoaded()
         end
     end
     local reset = setting(settings.BARTER_RESET, data.BARTER_RESET_DEFAULT)
-    local hours = data.BARTER_RESET[reset] or data.BARTER_RESET[data.BARTER_RESET_DEFAULT]
-    try('GMST', 'fBarterGoldResetDelay', function()
-        content.gameSettings.records.fBarterGoldResetDelay = hours
-        applied = applied + 1
-    end)
+    if reset == settings.VANILLA[settings.BARTER_RESET] then
+        log('merchant gold reset: vanilla value kept')
+    else
+        local hours = data.BARTER_RESET[reset] or data.BARTER_RESET[data.BARTER_RESET_DEFAULT]
+        try('GMST', 'fBarterGoldResetDelay', function()
+            content.gameSettings.records.fBarterGoldResetDelay = hours
+            applied = applied + 1
+        end)
+    end
     if setting(settings.HIDE_NO_CHARGE, true) then
         try('GMST', data.HIDDEN_MESSAGE, function()
             content.gameSettings.records[data.HIDDEN_MESSAGE] = ''

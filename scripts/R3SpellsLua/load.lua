@@ -1,10 +1,10 @@
 -- Converts player spells (spells.lua) to the effect base costs the game has at startup.
 -- Rules: .kiro/steering/spell-conversion-rules.md
 --
--- The base costs are not set here: R3 - Core sets them (menu toggle) or they stay
--- vanilla. These spells were authored against vanilla, so per effect:
--- factor = vanilla base cost (vanilla.lua) / base cost in the game.
--- Factor 1 (Core off or absent) changes nothing.
+-- The base costs are not set here: R3 - Core or another mod sets them, or they
+-- stay vanilla. These spells were authored against vanilla, so per effect:
+-- factor = vanilla base cost (vanilla.lua, every effect) / base cost in the game.
+-- Factor 1 (vanilla costs) changes nothing.
 -- 1. Whole change (base cost x or / a whole number) and duration x factor is a
 --    whole number of seconds (at least 1): the duration is multiplied by the
 --    factor. Otherwise the effect is kept as is.

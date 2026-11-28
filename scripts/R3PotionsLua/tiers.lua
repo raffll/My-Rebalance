@@ -1,4 +1,4 @@
--- R3 potion tier rules (same as check_potion_tiers.py).
+-- R3 potion tier rules.
 
 local M = {}
 

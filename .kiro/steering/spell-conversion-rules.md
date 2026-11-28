@@ -2,8 +2,8 @@
 
 R3 - Spells Compensation converts the listed player spells to the effect base
 costs the game has at startup. It does not set base costs (R3 - Core does). It
-compares them with a hand-maintained table of the vanilla base costs the spells
-were made for.
+compares them with a generated table of the vanilla base cost of every effect
+(the masters the spells were made for).
 
 ## Factor
 
