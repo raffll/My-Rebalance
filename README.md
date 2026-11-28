@@ -352,13 +352,17 @@ fire_fathasa_unique                         Fire Barrier -> Fathasa's Fire Barri
 frost_shield                                Frost Shield -> Weak Frost Shield
 great burden of sin                         Great Burden of Sin -> Burden of Sin
 lightning shield                            Lightning Shield -> Shock Shield
+masterful transcendant wisdom               Masterful Transcendant Wisdom -> Masterful Transcendent Wisdom
+rest of st. merris                          Rest of St. Merris -> Rest of St. Meris
 shock shield                                Shock Shield -> Lightning Shield
+ulms juicedaw's feather                     Ulms's Juicedaw's Feather -> Ulms' Juicedaw Feather
 ```
 
 - Changes the magicka cost of every spell, scroll and enchantment that uses
   these effects
 - Raises the damage ratio of elemental shields from 1/10 magnitude to 1/1
 - Renames six spells so their names are consistent and unique
+- Fixes three misspelled spell names
 
 ------------------------------------------------------------
 

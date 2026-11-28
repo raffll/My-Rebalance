@@ -191,7 +191,7 @@ def main() -> int:
     ids = sorted(cast, key=lambda s: name(s).lower())
     lines += ["-" * 60, "", f"## Creatures ({len(ids)})", "",
               "Spells from the lists above that creatures also know. The record is",
-              "shared, so R3 changes to the spell (base costs, duration, rounding) also",
+              "shared, so R3 changes to the spell (base costs, duration) also",
               "change these creatures' spells and the magicka they need.", "",
               "Where: creatures (by name).", "", head]
     for sid in ids:
