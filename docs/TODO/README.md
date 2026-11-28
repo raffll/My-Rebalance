@@ -7,13 +7,12 @@ README (values) and, where it exists, its code.
 |-------------------------------------|----------------------------------------|---------------------------|
 | R3 - Enchantments                   | `R3 - Enchantments/`                   | portable now              |
 | R3 - Creatures                      | `R3 - Creatures/`                      | blocked: no creature API  |
-| R3 - Races & Birthsigns             | `R3 - Races & Birthsigns/`             | races only: no birthsigns |
 | R3 - Optional - Morag Tong Polished | `R3 - Optional - Morag Tong Polished/` | blocked: mwscript         |
 | R3 - Spells & Enchantments Rounding | `R3 - Spells & Enchantments Rounding/` | code kept, not shipped    |
 | Hand changes from main              | `Hand Changes from main/`              | list only                 |
 
 The removed ESP plugins are in git history on branch `3.0`: Enchantments,
-Creatures, Races & Birthsigns up to `3ad4af2`, Morag Tong Polished up to
+Creatures up to `3ad4af2`, Morag Tong Polished up to
 `2a19792`. Port them as Lua plugins where the API allows it, following the mod
 rules in steering.
 
@@ -59,20 +58,6 @@ Reference: `docs/TODO/R3 - Creatures/Old README.md`.
 
 ------------------------------------------------------------
 
-## R3 - Races & Birthsigns
-
-8 races and 10 birthsigns rebalanced, plus 29 new `raffll_*` ability spells.
-Reference: `docs/TODO/R3 - Races & Birthsigns/Old README.md`.
-
-- API: `content.races` and `content.spells` exist; birthsigns do not, so the
-  birthsign half is blocked. Check whether race records expose their spell list
-  and skill bonuses before starting.
-- New spells are records that do not exist in vanilla: the record integrity
-  rule in `mod-rules.md` ("never add records that do not exist in vanilla or
-  Tamriel Data") needs an exception for them.
-- Possible split: races now (Lua), birthsigns later.
-
-------------------------------------------------------------
 
 ## R3 - Optional - Morag Tong Polished
 

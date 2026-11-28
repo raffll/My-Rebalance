@@ -34,6 +34,8 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 ### ESP plugins
 
 - Complementary ESPs of Core hold only the records Lua cannot change.
+- R3 - Races & Birthsigns stays one ESP (Lua has no birthsign records), with its
+  own README.
 - Edit the JSON, then build the ESP with tes3conv. JSON must be UTF-8 without
   BOM (tes3conv rejects a BOM).
 - Masters: only what the records need. Plugins must load on Morrowind +
@@ -49,7 +51,8 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 ### Record integrity
 
 - Never change a record `id`. Only `name` and data fields.
-- Never add records that do not exist in vanilla or Tamriel Data.
+- Never add records that do not exist in vanilla or Tamriel Data. Exception:
+  the `raffll_*` race and birthsign spells of R3 - Races & Birthsigns.
 - Tamriel Data spells in an ESP must not use `AUTO_CALCULATE`: set
   `"flags": ""` and an explicit `"cost"`.
 
@@ -65,7 +68,9 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 
 ## 2. READMEs
 
-- Only the root README ships with the mod. Plugin docs are references.
+- Only the root READMEs ship with the mod: `README.md` and
+  `README - Races & Birthsigns.md` (its section in `README.md` only points to
+  it). Plugin docs are references.
 - Read the current file before every edit and change only the agreed part. The
   README is also edited by hand.
 - Take every mechanism and formula from the OpenMW source, never from memory.

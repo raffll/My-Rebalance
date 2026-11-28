@@ -10,6 +10,7 @@ A rebalance of Morrowind for OpenMW, split into small plugins.
 | R3 - Enchanters Soul Gems      | Lua  | Stocks enchanters with empty soul gems                       |
 | R3 - Enchantments Refill       | Lua  | Keeps full enchanted items full after spell cost changes     |
 | R3 - Potions Tiering           | Lua  | Sets graded potions to a magnitude and duration table        |
+| R3 - Races & Birthsigns        | ESP  | Changes race skills and abilities and birthsign abilities    |
 | R3 - Spells Compensation       | Lua  | Adjusts player spell durations and costs to the spell costs  |
 
 - Allows any combination of plugins (none needs another to load)
@@ -409,7 +410,8 @@ misc_soulgem_common                         2                                   
 
 - Gives every enchanter NPC that barters misc items 5 petty, 3 lesser and 2
   common empty soul gems
-- Tops the stock up once per game day, when the NPC becomes active
+- Tops the stock up once per game day, when the NPC becomes active or dialogue
+  with the NPC opens
 - Adds only the missing empty gems (filled gems are not counted)
 - Does NOT stock enchanters without misc barter, who cannot sell soul gems (36
   of 410 enchanters in the Tamriel Rebuilt load order)
@@ -468,6 +470,13 @@ Column 0.1                                  base cost below 0.14
 
 ------------------------------------------------------------
 
+## R3 - Races & Birthsigns.esp
+
+Changes 8 races and 10 birthsigns, with 29 new `raffll_*` ability, power and
+spell records. Values are in `README - Races & Birthsigns.md`.
+
+------------------------------------------------------------
+
 ## R3 - Spells Compensation.omwscripts
 
 Converts player spells (bought, or added by a book, dialogue or script) to the
@@ -493,6 +502,7 @@ R3 - Core - Merchant Creatures.esp
 R3 - Enchanters Soul Gems.omwscripts
 R3 - Enchantments Refill.omwscripts
 R3 - Potions Tiering.omwscripts
+R3 - Races & Birthsigns.esp
 R3 - Spells Compensation.omwscripts
 ```
 
@@ -500,7 +510,8 @@ R3 - Spells Compensation.omwscripts
   after any other Lua mod that changes spell effect base costs (both log a
   warning when R3 - Core loads after them)
 - R3 - Enchanters Soul Gems, R3 - Enchantments Refill and the ESPs work in any
-  position
+  position (R3 - Races & Birthsigns after other mods that change races or
+  birthsigns, if its changes should win)
 
 ------------------------------------------------------------
 

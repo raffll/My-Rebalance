@@ -1,6 +1,7 @@
 -- R3 - Enchanters Soul Gems (global script).
 -- Gives every enchanter NPC that barters misc items a stock of empty soul gems,
--- topped up once per game day when the NPC becomes active. Only NPCs with both
+-- topped up once per game day when the NPC becomes active or dialogue with it
+-- opens. Only NPCs with both
 -- the Enchanting service and Misc barter: a merchant only offers items its
 -- barter services allow (soul gems are misc items), and Lua cannot change NPC
 -- services. Top-ups only add the missing empty gems, so repeated runs are safe.
@@ -59,19 +60,26 @@ local function topUp(actor)
     return added
 end
 
+-- Tops up the actor once per game day. Runs when the NPC becomes active and
+-- when dialogue with it opens (the NPC may stay active for days).
+local function check(actor)
+    local ok, err = pcall(function()
+        if not actor:isValid() or not isEnchanter(actor) or types.Actor.isDead(actor) then return end
+        local day = today()
+        if stocked[actor.id] == day then return end
+        stocked[actor.id] = day
+        local n = topUp(actor)
+        if n > 0 then log('%s: %d empty soul gems added', tostring(actor.recordId), n) end
+    end)
+    if not ok then log('%s: %s', tostring(actor.recordId), tostring(err)) end
+end
+
 return {
+    eventHandlers = {
+        R3SoulGems_TopUp = check,
+    },
     engineHandlers = {
-        onActorActive = function(actor)
-            local ok, err = pcall(function()
-                if not isEnchanter(actor) or types.Actor.isDead(actor) then return end
-                local day = today()
-                if stocked[actor.id] == day then return end
-                stocked[actor.id] = day
-                local n = topUp(actor)
-                if n > 0 then log('%s: %d empty soul gems added', tostring(actor.recordId), n) end
-            end)
-            if not ok then log('%s: %s', tostring(actor.recordId), tostring(err)) end
-        end,
+        onActorActive = check,
         onSave = function()
             return { version = VERSION, stocked = stocked }
         end,

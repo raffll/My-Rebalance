@@ -1,1 +1,2 @@
 GLOBAL: scripts/R3SoulGemsLua/global.lua
+PLAYER: scripts/R3SoulGemsLua/player.lua
