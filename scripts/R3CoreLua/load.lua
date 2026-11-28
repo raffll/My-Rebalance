@@ -113,6 +113,18 @@ local function applyGroup(g)
         end
     end
     if g.potionNames then rename(content.potions, 'potion', g.potionNames) end
+    if g.factionRanks then
+        for id, ranks in pairs(g.factionRanks) do
+            try('faction', id, function()
+                local rec = content.factions.records[id]
+                if not rec then return end
+                for i, attributes in pairs(ranks) do
+                    rec.ranks[i].attributeValues = attributes
+                end
+                applied = applied + 1
+            end)
+        end
+    end
     if g.spellNames then rename(content.spells, 'spell', g.spellNames) end
     if g.apparatuses then
         apply(content.apparatuses, 'apparatus', g.apparatuses, function(rec, v)

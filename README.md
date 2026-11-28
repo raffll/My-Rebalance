@@ -34,6 +34,7 @@ Movement                                    Movement Speed (Vanilla, +25%, +50%)
 Barter & Travel                             Merchant Gold Reset (Hour, Day, Month)
                                             Pricier Guild Travel
 Crime                                       Harsher Crime
+Factions                                    Harder Faction Ranks
 Thievery                                    Easier Pickpocket
                                             Harder Locks
                                             Open Spell Changes
@@ -124,6 +125,21 @@ iDaysinPrisonMod                            100 -> 500
 - Does NOT change theft bounties
 - Keeps prison time the same for every crime except assault (from 1 day to 2)
 - Reduces prison time for theft from 1 day per 100 gold to 1 day per 500 gold
+
+### Factions
+
+```
+Rank 6 attributes                           31 -> 35
+Rank 7 attributes                           32 -> 40
+Rank 8 attributes                           33 -> 45
+Rank 9 attributes                           34 -> 50
+Rank 10 attributes                          35 -> 55
+```
+
+- Raises the favoured attribute requirements of the top five ranks
+- Does NOT change skill or reputation requirements
+- Covers the ten joinable vanilla factions and the East Empire Company (its
+  last rank, 9, needs 55)
 
 ### Pickpocket
 

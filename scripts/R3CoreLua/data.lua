@@ -75,7 +75,8 @@ M.EFFECTS = {
 -- Tables per group: gmsts (id -> value), skills (id -> { attribute, skillGain }),
 -- effects (id -> base cost), spells / enchantments (id -> { cost, [charge],
 -- effects per index }), books / apparatuses (id -> value), potionNames
--- (id -> name, skipped when the potion is not loaded).
+-- (id -> name, skipped when the potion is not loaded), spellNames, factionRanks
+-- (faction id -> rank -> attribute values, missing factions skipped).
 M.GROUPS = {
     { -- [Health]
         key = "health",
@@ -105,6 +106,10 @@ M.GROUPS = {
             iCrimeTresspass = 500,
             iDaysinPrisonMod = 500,
         },
+    },
+    { -- [Factions]
+        key = "factionRanks",
+        factionRanks = require('scripts.R3CoreLua.factionranks'),
     },
     { -- [Pickpocket]
         key = "pickpocket",

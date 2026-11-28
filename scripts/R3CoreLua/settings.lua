@@ -14,6 +14,7 @@ M.CATEGORIES = {
     { key = 'SettingsR3CoreMovement', name = 'cat_movement', settings = { M.WALK_SPEED } },
     { key = 'SettingsR3CoreBarter', name = 'cat_barter', settings = { M.BARTER_RESET, 'travel' } },
     { key = 'SettingsR3CoreCrime', name = 'cat_crime', settings = { 'crime' } },
+    { key = 'SettingsR3CoreFactions', name = 'cat_factions', settings = { 'factionRanks' } },
     { key = 'SettingsR3CoreThievery', name = 'cat_thievery',
         settings = { 'pickpocket', 'locks', 'openSpells', 'traps' } },
     { key = 'SettingsR3CoreAlchemy', name = 'cat_alchemy', settings = { 'weakerPotions', 'masterApparatus', 'potionNames' } },

@@ -1,6 +1,7 @@
 # Remastered Rebalance Redux - TODO
 
-Five plugins were removed from the mod until they are ported. Their JSON and
+Five plugins were removed from the mod until they are ported (R3 - Factions is
+now part of R3 - Core). Their JSON and
 ESP files are in git history on branch `3.0`: the four main plugins up to
 `3ad4af2`, Morag Tong Polished up to `2a19792`. Their old READMEs, with every
 value, are kept in `docs/TODO/`. Port each one as a Lua plugin where the API
@@ -32,18 +33,6 @@ Reference: `docs/TODO/R3 - Enchantments.md`.
 - Decide: a fixed value table (as the ESP) or a rule (dynamic, covers other
   mods' enchantments like Spells does for buyable spells).
 - Tamriel Data records only when Tamriel Data is loaded (skip missing ids).
-
-------------------------------------------------------------
-
-## R3 - Factions
-
-11 factions with changed rank requirements.
-Reference: `docs/TODO/R3 - Factions.md`.
-
-- API: `content.factions` exists, so this can be ported now.
-- Masters in the old ESP: Morrowind, Tribunal, Bloodmoon, Tamriel Data and
-  TR Mainland. Skip factions that are not loaded.
-- Absolute values, like R3 - Core.
 
 ------------------------------------------------------------
 
