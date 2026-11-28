@@ -9,9 +9,8 @@ order, found by find_spell_sources.py:
 - script:   another mwscript runs Player->AddSpell (activators, items, quests)
 Powers, abilities, curses and diseases are left out.
 
-Writes the same lowercase id list to:
-- scripts/R3SpellsLua/spells.lua
-- scripts/R3RoundingLua/spells.lua
+Writes the lowercase id list to scripts/R3CommonLua/spells.lua, shared by both
+spell plugins (shipped together, each still works on its own).
 
 The R3 base costs are not generated: they live in scripts/R3CoreLua/data.lua (EFFECTS).
 
@@ -30,8 +29,7 @@ import find_spell_sources as fss  # noqa: E402
 import gen_common as gc  # noqa: E402
 
 OUTPUTS = [
-    os.path.join(MOD_DIR, "scripts", "R3SpellsLua", "spells.lua"),
-    os.path.join(MOD_DIR, "scripts", "R3RoundingLua", "spells.lua"),
+    os.path.join(MOD_DIR, "scripts", "R3CommonLua", "spells.lua"),
 ]
 KINDS = ("buyable", "book", "dialogue", "script")
 

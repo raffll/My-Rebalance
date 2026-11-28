@@ -17,9 +17,11 @@ rounding rules.
   apply after a restart. Each Core change is a Yes/No setting (default Yes) or
   a choice list. Off keeps the value the load order provides.
 - **Dynamic** plugins (Spells Compensation, Spells Rounding, Potions Tiering)
-  read base costs and records from the game, never from another R3 plugin's
-  files. They must work with or without R3 - Core (vanilla base costs then).
+  read base costs and records from the game, never from another plugin's
+  results. They must work with or without R3 - Core (vanilla base costs then).
   A missing plugin must never break them.
+- Plugins ship together, so data shared by several plugins (the player spell
+  list) lives in one common file, not one copy per plugin.
 - Plugins that depend on Core's base costs log a warning when Core loads after
   them.
 - **Absolute** plugin (Core) sets the R3 value outright.

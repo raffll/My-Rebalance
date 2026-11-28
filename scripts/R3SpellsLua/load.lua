@@ -17,7 +17,7 @@
 local content = require('openmw.content')
 local core = require('openmw.core')
 local vanilla = require('scripts.R3SpellsLua.vanilla')
-local spells = require('scripts.R3SpellsLua.spells')
+local spells = require('scripts.R3CommonLua.spells')
 
 -- Whole when the base cost change is a whole multiple either way:
 -- 1 -> 0.1 (x10) and 40 -> 80 (x2) are whole, 5 -> 8 (x1.6) is not.

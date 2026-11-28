@@ -25,7 +25,7 @@ MASTERS = ["Morrowind.json", "Tribunal.json", "Bloodmoon.json", "Patch for Puris
            "Tamriel_Data.json", "TR_Mainland.json", "TR_Factions.json", "Cyr_Main.json",
            "Sky_Main.json"]
 COSTS_LUA = os.path.join(MOD_DIR, "scripts", "R3CoreLua", "data.lua")
-SPELLS_LUA = os.path.join(MOD_DIR, "scripts", "R3SpellsLua", "spells.lua")
+SPELLS_LUA = os.path.join(MOD_DIR, "scripts", "R3CommonLua", "spells.lua")
 OUT = os.path.join(MOD_DIR, "docs", "Starting-Spells-Proposition.md")
 LOW, HIGH = 5, 30
 

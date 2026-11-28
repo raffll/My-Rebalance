@@ -6,7 +6,7 @@
 -- Spells that are not autocalc get cost x (new formula / old formula) at the
 -- loaded base costs; autocalc spells are priced by the engine.
 local content = require('openmw.content')
-local spells = require('scripts.R3RoundingLua.spells')
+local spells = require('scripts.R3CommonLua.spells')
 
 local function log(fmt, ...)
     print(('[R3 - Spells Rounding] ' .. fmt):format(...))
