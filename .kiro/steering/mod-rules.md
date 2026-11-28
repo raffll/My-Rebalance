@@ -95,8 +95,8 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 ### Layout
 
 - `## <plugin file>` per plugin, sections separated by a 60-dash divider.
-- Order: Core, its complementary ESPs, Enchantments Refill, Potions Tiering,
-  Spells Compensation, then Load Order, Requirements, Installation.
+- Order: Core, its complementary ESPs, then the other plugins by name, then
+  Load Order, Requirements, Installation.
 - Core starts with the settings menu as a block: menu heading, setting name,
   choices in brackets for choice lists. No per-section setting lines.
 - `###` per area. Value blocks first, then all bullets at the bottom of the

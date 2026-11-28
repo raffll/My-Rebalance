@@ -7,6 +7,7 @@ A rebalance of Morrowind for OpenMW, split into small plugins.
 | R3 - Core                      | Lua  | Changes game settings, skills, spell costs, prices and names |
 | R3 - Core - Crime              | ESP  | Changes the guard greeting and the Morag Tong writ script    |
 | R3 - Core - Merchant Creatures | ESP  | Lowers the gold of two merchant creatures                    |
+| R3 - Enchanters Soul Gems      | Lua  | Stocks enchanters with empty soul gems                       |
 | R3 - Enchantments Refill       | Lua  | Keeps full enchanted items full after spell cost changes     |
 | R3 - Potions Tiering           | Lua  | Sets graded potions to a magnitude and duration table        |
 | R3 - Spells Compensation       | Lua  | Adjusts player spell durations and costs to the spell costs  |
@@ -396,6 +397,25 @@ mudcrab_unique                              10000 -> 1000                       
 
 ------------------------------------------------------------
 
+## R3 - Enchanters Soul Gems.omwscripts
+
+Stocks enchanters with empty soul gems.
+
+```
+misc_soulgem_petty                          5                                   Petty Soul Gem
+misc_soulgem_lesser                         3                                   Lesser Soul Gem
+misc_soulgem_common                         2                                   Common Soul Gem
+```
+
+- Gives every enchanter NPC that barters misc items 5 petty, 3 lesser and 2
+  common empty soul gems
+- Tops the stock up once per game day, when the NPC becomes active
+- Adds only the missing empty gems (filled gems are not counted)
+- Does NOT stock enchanters without misc barter, who cannot sell soul gems (36
+  of 410 enchanters in the Tamriel Rebuilt load order)
+
+------------------------------------------------------------
+
 ## R3 - Enchantments Refill.omwscripts
 
 Keeps full enchanted items full when spell effect base costs change their
@@ -470,6 +490,7 @@ changes.
 R3 - Core.omwscripts
 R3 - Core - Crime.esp
 R3 - Core - Merchant Creatures.esp
+R3 - Enchanters Soul Gems.omwscripts
 R3 - Enchantments Refill.omwscripts
 R3 - Potions Tiering.omwscripts
 R3 - Spells Compensation.omwscripts
@@ -478,7 +499,8 @@ R3 - Spells Compensation.omwscripts
 - Load R3 - Potions Tiering and R3 - Spells Compensation after R3 - Core and
   after any other Lua mod that changes spell effect base costs (both log a
   warning when R3 - Core loads after them)
-- R3 - Enchantments Refill and the ESPs work in any position
+- R3 - Enchanters Soul Gems, R3 - Enchantments Refill and the ESPs work in any
+  position
 
 ------------------------------------------------------------
 

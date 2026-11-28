@@ -26,6 +26,10 @@ disagrees, the source wins: check it and update this file.
 
 ## Barter and Travel
 
+- A merchant offers only items its barter services allow and that are not
+  equipped. Misc items (soul gems) need Misc barter. Lua cannot change NPC
+  services (`servicesOffered` is read-only, no NPC records in `openmw.content`).
+  [`mwgui/tradeitemmodel.cpp`, `mwclass/misc.cpp`]
 - `fBarterGoldResetDelay`: hours before a merchant's gold returns to its base
   amount. [`mwgui/dialogue.cpp`]
 - Travel from an interior cell (guild guides) starts from `fMagesGuildTravel`.
