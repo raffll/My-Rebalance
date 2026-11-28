@@ -2,15 +2,14 @@
 
 A rebalance of Morrowind for OpenMW, split into small plugins.
 
-| Plugin                              | Type | What it does                                                 |
-|-------------------------------------|------|--------------------------------------------------------------|
-| R3 - Core                           | Lua  | Changes game settings, skills, spell costs, prices and names |
-| R3 - Core - Crime                   | ESP  | Changes the guard greeting and the Morag Tong writ script    |
-| R3 - Core - Merchant Creatures      | ESP  | Lowers the gold of two merchant creatures                    |
-| R3 - Enchantments Refill            | Lua  | Refills full enchanted items when their maximum charge grows |
-| R3 - Potions Tiering                | Lua  | Sets graded potions to a magnitude and duration table        |
-| R3 - Spells Compensation            | Lua  | Adjusts player spell durations and costs to the spell costs  |
-| R3 - Spells & Enchantments Rounding | Lua  | Rounds spell and enchantment magnitude ranges                |
+| Plugin                         | Type | What it does                                                 |
+|--------------------------------|------|--------------------------------------------------------------|
+| R3 - Core                      | Lua  | Changes game settings, skills, spell costs, prices and names |
+| R3 - Core - Crime              | ESP  | Changes the guard greeting and the Morag Tong writ script    |
+| R3 - Core - Merchant Creatures | ESP  | Lowers the gold of two merchant creatures                    |
+| R3 - Enchantments Refill       | Lua  | Keeps full enchanted items full after spell cost changes     |
+| R3 - Potions Tiering           | Lua  | Sets graded potions to a magnitude and duration table        |
+| R3 - Spells Compensation       | Lua  | Adjusts player spell durations and costs to the spell costs  |
 
 - Allows any combination of plugins (none needs another to load)
 - Allows turning off every R3 - Core change in Options > Scripts > R3 - Core,
@@ -465,24 +464,6 @@ changes.
 
 ------------------------------------------------------------
 
-## R3 - Spells & Enchantments Rounding.omwscripts
-
-Rounds the magnitude ranges of player spells (bought, or added by a book,
-dialogue or script) and of every enchantment (items and scrolls), so every
-range end is 1 or a multiple of 5.
-
-- Rounds each end of a ranged magnitude: 1 stays 1, 2 becomes 1, 3 and 4
-  become 5, 5 and above go to the nearest multiple of 5 (5-11 -> 5-10, 2-20 ->
-  1-20, 10-24 -> 10-25)
-- Does NOT change fixed magnitudes, durations or effects without magnitude
-- Rescales the stored cost of non-autocalc spells, and the stored cost and
-  charge of non-autocalc enchantments, by the engine cost formula
-- Works with or without R3 - Spells Compensation, in any order
-- Covers 688 spells of vanilla, Tamriel Data and Tamriel Rebuilt, and every
-  enchantment in the load order
-
-------------------------------------------------------------
-
 ## Load Order
 
 ```
@@ -492,14 +473,12 @@ R3 - Core - Merchant Creatures.esp
 R3 - Enchantments Refill.omwscripts
 R3 - Potions Tiering.omwscripts
 R3 - Spells Compensation.omwscripts
-R3 - Spells & Enchantments Rounding.omwscripts
 ```
 
 - Load R3 - Potions Tiering and R3 - Spells Compensation after R3 - Core and
   after any other Lua mod that changes spell effect base costs (both log a
   warning when R3 - Core loads after them)
-- R3 - Enchantments Refill, R3 - Spells & Enchantments Rounding and the ESPs
-  work in any position
+- R3 - Enchantments Refill and the ESPs work in any position
 
 ------------------------------------------------------------
 

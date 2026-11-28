@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the player spell list for R3 - Spells Compensation and
-R3 - Spells & Enchantments Rounding.
+"""Generate the player spell list for R3 - Spells Compensation.
 
 Lists every spell (spell_type Spell) the player can get in the full TR load
 order, found by find_spell_sources.py:

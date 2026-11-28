@@ -70,6 +70,18 @@ disagrees, the source wins: check it and update this file.
 
 - Item charge grows by `fMagicItemRechargePerSecond` x elapsed time, up to the
   maximum. [`mwmechanics/recharge.cpp`]
+- Current charge is stored on the item (cell reference, save game). -1 means
+  never used: full, following the maximum. Placed references can carry an
+  explicit charge (`XCHG`). Lua: `itemData.enchantmentCharge` reads -1 as the
+  maximum, setting it to nil stores -1. [`mwworld/cellref.cpp`,
+  `components/esm3/cellref.cpp`, `mwlua/itemdata.cpp`]
+- Maximum charge is not stored. Autocalc enchantment: round(sum of effect
+  costs, GameEnchantment method, x1.5 on target) x `iMagicItemChargeUse` /
+  `iMagicItemChargeStrike` / `iMagicItemChargeOnce` / `iMagicItemChargeConst`.
+  Fixed enchantment: its charge field. Lua `enchantment.charge` is only the
+  field. [`mwmechanics/spellutil.cpp`, `mwlua/magictypebindings.cpp`]
+- GameEnchantment cost does not count magnitude as at least 1, GameSpell does.
+  [`mwmechanics/spellutil.cpp`]
 - Self-enchant chance = (Enchant - enchant points x `fEnchantmentChanceMult` x
   type multiplier x item count + 0.2 Intelligence + 0.1 Luck) x fatigue, x
   `fEnchantmentConstantChanceMult` for constant effect. Only when enchanting

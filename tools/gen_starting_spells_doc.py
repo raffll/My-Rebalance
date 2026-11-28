@@ -6,7 +6,7 @@ win) and its engine cost with vanilla base costs and with R3 base costs (after
 the R3 - Spells Compensation duration conversion, rules in
 .kiro/steering/spell-conversion-rules.md). Spells outside 5-30 get two
 propositions: change duration, or change magnitude. Writes
-docs/Starting-Spells-Proposition.md.
+docs/generated/Starting-Spells-Proposition.md.
 
 Usage:
   python tools/gen_starting_spells_doc.py
@@ -26,7 +26,7 @@ MASTERS = ["Morrowind.json", "Tribunal.json", "Bloodmoon.json", "Patch for Puris
            "Sky_Main.json"]
 COSTS_LUA = os.path.join(MOD_DIR, "scripts", "R3CoreLua", "data.lua")
 SPELLS_LUA = os.path.join(MOD_DIR, "scripts", "R3CommonLua", "spells.lua")
-OUT = os.path.join(MOD_DIR, "docs", "Starting-Spells-Proposition.md")
+OUT = os.path.join(MOD_DIR, "docs", "generated", "Starting-Spells-Proposition.md")
 LOW, HIGH = 5, 30
 
 # Substitute candidates for the out-of-range starting spells, kept with their

@@ -1,8 +1,8 @@
 # R3 - Spells & Enchantments Rounding: Magnitude Rounding Rules
 
 R3 - Spells & Enchantments Rounding is a separate plugin from R3 - Spells
-Compensation. At startup it rounds the magnitude ranges of the listed player spells and of every
-enchantment in the load order.
+Compensation. At startup it rounds the magnitude ranges of the listed player
+spells and of every enchantment in the load order.
 
 ## Rule (from old R3)
 

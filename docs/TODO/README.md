@@ -1,12 +1,21 @@
 # Remastered Rebalance Redux - TODO
 
-Five plugins were removed from the mod until they are ported (R3 - Factions is
-now part of R3 - Core). Their JSON and
-ESP files are in git history on branch `3.0`: the four main plugins up to
-`3ad4af2`, Morag Tong Polished up to `2a19792`. Their old READMEs, with every
-value, are kept in `docs/TODO/`. Port each one as a Lua plugin where the API
-allows it following `.kiro/steering/mod-rules.md`
-(one `LOAD:` script, `onContentFilesLoaded`, `pcall` per record, one log line).
+Work that is not in the mod yet. Each item has a folder here with its old
+README (values) and, where it exists, its code.
+
+| Item                                | Folder                                 | Status                    |
+|-------------------------------------|----------------------------------------|---------------------------|
+| R3 - Enchantments                   | `R3 - Enchantments/`                   | portable now              |
+| R3 - Creatures                      | `R3 - Creatures/`                      | blocked: no creature API  |
+| R3 - Races & Birthsigns             | `R3 - Races & Birthsigns/`             | races only: no birthsigns |
+| R3 - Optional - Morag Tong Polished | `R3 - Optional - Morag Tong Polished/` | blocked: mwscript         |
+| R3 - Spells & Enchantments Rounding | `R3 - Spells & Enchantments Rounding/` | code kept, not shipped    |
+| Hand changes from main              | `Hand Changes from main/`              | list only                 |
+
+The removed ESP plugins are in git history on branch `3.0`: Enchantments,
+Creatures, Races & Birthsigns up to `3ad4af2`, Morag Tong Polished up to
+`2a19792`. Port them as Lua plugins where the API allows it, following the mod
+rules in steering.
 
 Before starting, check each record type against the `openmw.content` API of the
 target OpenMW build (`files/lua_api/openmw/content.lua`). The version read when
@@ -22,7 +31,7 @@ birthsigns.
 
 19 enchanting records (vanilla and Tamriel Data scrolls and item enchantments)
 kept in line with the spell changes (new magnitudes and durations).
-Reference: `docs/TODO/R3 - Enchantments.md`.
+Reference: `docs/TODO/R3 - Enchantments/Old README.md`.
 
 - API: `content.enchantments` exists, so this can be ported now.
 - Depends on the spell effect base costs. The values assume the R3 base costs,
@@ -40,7 +49,7 @@ Reference: `docs/TODO/R3 - Enchantments.md`.
 
 8 creatures with more magicka, so they can cast their spells at the new base
 costs (for example the flame and frost atronachs and the Ascended Sleeper).
-Reference: `docs/TODO/R3 - Creatures.md`.
+Reference: `docs/TODO/R3 - Creatures/Old README.md`.
 
 - API: blocked. `openmw.content` has no creature records. Options: wait for the
   API, or add the values with a local script (not at load time), or keep a
@@ -53,7 +62,7 @@ Reference: `docs/TODO/R3 - Creatures.md`.
 ## R3 - Races & Birthsigns
 
 8 races and 10 birthsigns rebalanced, plus 29 new `raffll_*` ability spells.
-Reference: `docs/TODO/R3 - Races & Birthsigns.md`.
+Reference: `docs/TODO/R3 - Races & Birthsigns/Old README.md`.
 
 - API: `content.races` and `content.spells` exist; birthsigns do not, so the
   birthsign half is blocked. Check whether race records expose their spell list
@@ -70,7 +79,7 @@ Reference: `docs/TODO/R3 - Races & Birthsigns.md`.
 Compatibility patch for the Morag Tong Polished mod: the `R3 - Core - Crime`
 writ script (`BILL_MT_calc_legit_kills`, bounty removed per writ 1080 -> 6000)
 plus the Neloth writ (`CS_WritNeloth`). Reference: `docs/TODO/R3 - Optional -
-Morag Tong Polished.md`.
+Morag Tong Polished/Old README.md`.
 
 - API: blocked. Lua cannot change mwscript, so it stays an ESP.
 - It replaces the same script as `R3 - Core - Crime.esp`; it must load after it,
@@ -80,11 +89,36 @@ Morag Tong Polished.md`.
 
 ------------------------------------------------------------
 
+## R3 - Spells & Enchantments Rounding
+
+Rounded the magnitude ranges of player spells and of every enchantment so each
+range end is 1 or a multiple of 5. Kept in `docs/TODO/R3 - Spells &
+Enchantments Rounding/`: `Rules.md`, `load.lua` and the `.omwscripts` file. To
+restore, move `load.lua` to `scripts/R3RoundingLua/` and the `.omwscripts` file
+to the repo root. Result doc: `python tools/gen_rounding_doc.py
+--dir <tes3conv folder>` writes
+`docs/generated/Spells-Enchantments-Rounding.md`.
+
+- Changes 69 of the 688 player spells and 362 enchantments, mostly by one or
+  two points: cosmetic.
+- Fixed enchantments: cost and charge were scaled separately by the formula
+  ratio, so tiny ratios gave off-by-one charges (T_Use_DollFrost cost 500,
+  charge 2500 -> 2499). Fix if it returns: scale the charge by the actual cost
+  change (new cost / old cost).
+- Changing enchantment magnitudes breaks R3 - Enchantments Refill: it computes
+  the old maximum from the current (rounded) magnitudes, which no longer match
+  the stored charge. Fix: Rounding writes the original magnitudes it changed
+  into a string game setting, Refill reads it with `core.getGMST`. Or round
+  spells only.
+
+------------------------------------------------------------
+
 ## Hand changes from main
 
 `main` (commit `8af8af0`) had hand-edited spells and potions in ESPs. 3.0 uses
 rules instead, so these are not carried over and most are not wanted. The full
-list, with what 3.0 gives instead, is in `docs/TODO/Main-Hand-Changes.md`:
+list, with what 3.0 gives instead, is in
+`docs/TODO/Hand Changes from main/Hand Changes.md`:
 
 - Starting spells: main swapped four (Detect Creature, Exhausting Touch, Feet of
   Notorgo, Shield). Lua could do it (spell records have a starter flag).
@@ -100,5 +134,5 @@ list, with what 3.0 gives instead, is in `docs/TODO/Main-Hand-Changes.md`:
 ## Tools and docs when a plugin returns
 
 - Add its section to `README.md` (repo root), written by hand.
-- Remove the matching `docs/TODO/` file. The old README generators were
+- Remove the matching `docs/TODO/` folder. The old README generators were
   removed (git history has them).

@@ -7,9 +7,10 @@ tes3conv.exe
 /tes3conv
 build/Remastered Rebalance Redux.7z
 /tools/__pycache__
-# Generated analysis docs (gen_spell_rounding_doc.py, gen_starting_spells_doc.py,
-# find_spell_sources.py)
-/docs/Spell-Duration-Conversion.md
-/docs/Starting-Spells-Proposition.md
-/docs/Spell-Sources.md
+# Generated analysis docs (tools/gen_*_doc.py, find_spell_sources.py)
+/docs/generated/
+# Personal reference files
+/docs/reference/
 /.agents
+# Mod Organizer 2 stubs for .omwscripts files (created by MO2 / OpenMW Player)
+*.omwscripts.esp

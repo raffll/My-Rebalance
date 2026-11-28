@@ -1,15 +1,14 @@
 -- R3 - Enchantments Refill (global script).
 -- An item's current enchantment charge is stored on the item, its maximum is
--- computed from the enchantment record. When the maximum changes (base costs,
--- rounding, another mod), an item that was full keeps its old charge and looks
+-- computed from the enchantment record. When the maximum changes (spell effect
+-- base costs, another mod), an item that was full keeps its old charge and looks
 -- partly spent. This script refills such items: only those whose stored charge
 -- equals the old maximum, once per object. Items with less charge (used, or
 -- placed by the content files with less charge) are not touched.
 --
 -- Old maximum: the maximum the save was played with (saved by this script), or
 -- for a new game and a save without this script, the maximum at vanilla base
--- costs. Magnitude changes made before this script first ran (rounding) are not
--- detected.
+-- costs with the current magnitudes.
 -- Refill = set the charge to nil, stored as -1: full, following the maximum.
 local core = require('openmw.core')
 local types = require('openmw.types')

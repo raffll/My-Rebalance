@@ -4,7 +4,7 @@
 Simulates scripts/R3SpellsLua/load.lua (rules in
 .kiro/steering/spell-conversion-rules.md) over the spells in
 scripts/R3CoreLua/data.lua (EFFECTS) and spells.lua, assuming the masters' (vanilla) base costs are
-the loaded ones. Writes docs/Spell-Duration-Conversion.md.
+the loaded ones. Writes docs/generated/Spell-Duration-Conversion.md.
 
 Usage:
   python tools/gen_spell_rounding_doc.py
@@ -25,7 +25,7 @@ MASTERS = ["Morrowind.json", "Tribunal.json", "Bloodmoon.json", "Patch for Puris
            "Sky_Main.json"]
 COSTS_LUA = os.path.join(MOD_DIR, "scripts", "R3CoreLua", "data.lua")
 SPELLS_LUA = os.path.join(MOD_DIR, "scripts", "R3CommonLua", "spells.lua")
-OUT = os.path.join(MOD_DIR, "docs", "Spell-Duration-Conversion.md")
+OUT = os.path.join(MOD_DIR, "docs", "generated", "Spell-Duration-Conversion.md")
 F_EFFECT_COST_MULT = 0.5
 
 
