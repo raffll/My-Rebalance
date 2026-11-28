@@ -12,13 +12,15 @@ rounding rules.
   Use an ESP only for records Lua cannot reach (creatures, NPCs, mwscript,
   dialogue).
 - One `LOAD:` script per plugin, working in `onContentFilesLoaded`. A plugin is
-  on when its `.omwscripts` file is enabled.
+  on when its `.omwscripts` file is enabled. A plugin that must change game
+  objects (items, inventories) uses one `GLOBAL:` script instead, and keeps its
+  progress in its save data.
 - Only R3 - Core has settings. They are read from player storage at startup and
   apply after a restart. Each Core change is a Yes/No setting (default Yes) or
   a choice list. Off keeps the value the load order provides.
-- **Dynamic** plugins (Spells Compensation, Spells Rounding, Potions Tiering)
-  read base costs and records from the game, never from another plugin's
-  results. They must work with or without R3 - Core (vanilla base costs then).
+- **Dynamic** plugins (Spells Compensation, Spells & Enchantments Rounding,
+  Potions Tiering, Enchantments Refill) read base costs and records from the
+  game, never from another plugin's results. They must work with or without R3 - Core (vanilla base costs then).
   A missing plugin must never break them.
 - Plugins ship together, so data shared by several plugins (the player spell
   list) lives in one common file, not one copy per plugin.
@@ -42,7 +44,7 @@ rounding rules.
 ### Naming
 
 - Plugins: `R3 - <Area> <Function>`, for example `R3 - Spells Compensation`,
-  `R3 - Spells Rounding`, `R3 - Potions Tiering`.
+  `R3 - Spells & Enchantments Rounding`, `R3 - Potions Tiering`.
 - Complementary ESPs of Core: `R3 - Core - <Part>`, for example
   `R3 - Core - Crime`, `R3 - Core - Merchant Creatures`.
 
@@ -95,8 +97,9 @@ rounding rules.
 ### Layout
 
 - `## <plugin file>` per plugin, sections separated by a 60-dash divider.
-- Order: Core, its complementary ESPs, Potions Tiering, Spells Compensation,
-  Spells Rounding, then Load Order, Requirements, Installation.
+- Order: Core, its complementary ESPs, Enchantments Refill, Potions Tiering,
+  Spells Compensation, Spells & Enchantments Rounding, then Load Order,
+  Requirements, Installation.
 - Core starts with the settings menu as a block: menu heading, setting name,
   choices in brackets for choice lists. No per-section setting lines.
 - `###` per area. Value blocks first, then all bullets at the bottom of the

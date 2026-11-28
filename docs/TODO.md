@@ -28,7 +28,7 @@ Reference: `docs/TODO/R3 - Enchantments.md`.
 - Depends on the spell effect base costs. The values assume the R3 base costs,
   so apply them only when Rebalanced Spell Costs is on, or better, compute
   them like R3 - Spells Compensation does: factor = vanilla base cost / base
-  cost in the game (`scripts/R3SpellsLua/vanilla.lua`), so Core off changes
+  cost in the game (`scripts/R3CommonLua/vanilla.lua`), so Core off changes
   nothing.
 - Decide: a fixed value table (as the ESP) or a rule (dynamic, covers other
   mods' enchantments like Spells Compensation does for player spells).

@@ -238,7 +238,7 @@ def main() -> int:
         "- **By duration**: proposition that changes only duration (whole seconds,",
         "  at least 1s) to reach the nearest bound; magnitude kept.",
         "- **By magnitude**: proposition that changes only magnitude to reach the",
-        "  nearest bound; ranges rounded to 1 or multiples of 5 (R3 - Spells Rounding rule);",
+        "  nearest bound; ranges rounded to 1 or multiples of 5 (R3 rounding rule);",
         "  duration kept.",
         "- `n/a`: the effect has no duration (or no magnitude) to change.",
         "",

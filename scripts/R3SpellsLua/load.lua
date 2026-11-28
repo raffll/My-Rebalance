@@ -16,7 +16,7 @@
 --      compensated = actual * newCalc / vanillaCalc
 local content = require('openmw.content')
 local core = require('openmw.core')
-local vanilla = require('scripts.R3SpellsLua.vanilla')
+local vanilla = require('scripts.R3CommonLua.vanilla')
 local spells = require('scripts.R3CommonLua.spells')
 
 -- Whole when the base cost change is a whole multiple either way:
