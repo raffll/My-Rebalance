@@ -279,9 +279,14 @@ sMagicInsufficientCharge                    "Item does not have enough charge." 
 - Lowers the self-enchant chance penalty per enchant point from 3 to 0.6
 - Hides the "not enough charge" message
 
-### Spell Effect Base Costs
+### Magic
 
-*Alteration*
+```
+fElementalShieldMult                        0.1 -> 1
+sEffectSlowFall                             SlowFall -> Slowfall
+```
+
+*Spell Effect Base Costs: Alteration*
 ```
 Burden                                      1 -> 0.1
 Feather                                     1 -> 0.1
@@ -291,7 +296,7 @@ Shield                                      2 -> 1
 Swift Swim                                  2 -> 0.5
 ```
 
-*Destruction*
+*Spell Effect Base Costs: Destruction*
 ```
 Damage Attribute                            8 -> 24
 Damage Fatigue                              4 -> 2
@@ -306,14 +311,14 @@ Poison                                      9 -> 8
 Shock Damage                                7 -> 8
 ```
 
-*Illusion*
+*Spell Effect Base Costs: Illusion*
 ```
 Charm                                       5 -> 2.5
 Paralyze                                    40 -> 80
 Sound                                       3 -> 1
 ```
 
-*Mysticism*
+*Spell Effect Base Costs: Mysticism*
 ```
 Absorb Fatigue                              4 -> 6
 Absorb Health                               8 -> 16
@@ -324,7 +329,7 @@ Reflect                                     10 -> 2.5
 Spell Absorption                            10 -> 2.5
 ```
 
-*Restoration*
+*Spell Effect Base Costs: Restoration*
 ```
 Fortify Fatigue                             0.5 -> 0.25
 Fortify Skill                               1 -> 4
@@ -339,16 +344,6 @@ Restore Attribute                           1 -> 8
 Restore Fatigue                             1 -> 2.5
 ```
 
-- Changes the magicka cost of every spell, scroll and enchantment that uses
-  these effects
-
-### Magic
-
-```
-fElementalShieldMult                        0.1 -> 1
-sEffectSlowFall                             SlowFall -> Slowfall
-```
-
 *Spell Names*
 ```
 burden of sin                               Burden of Sin -> Great Burden of Sin
@@ -359,6 +354,8 @@ lightning shield                            Lightning Shield -> Shock Shield
 shock shield                                Shock Shield -> Lightning Shield
 ```
 
+- Changes the magicka cost of every spell, scroll and enchantment that uses
+  these effects
 - Raises the damage ratio of elemental shields from 1/10 magnitude to 1/1
 - Renames six spells so their names are consistent and unique
 
