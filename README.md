@@ -1,30 +1,42 @@
 # Remastered Rebalance Redux
 
-A rebalance of Morrowind for OpenMW, split into small plugins.
+A modular rebalance of Morrowind for OpenMW. Every plugin is independent and
+every feature can be turned off.
+
+Changing spell effect base costs reprices autocalc spells, but non-autocalc
+spells keep their stored cost and full enchanted items become partly empty.
+Two plugins fix this for any base costs in the game (**R3 - Core** or another
+mod):
+
+- **R3 - Spells Compensation** rescales the stored cost of non-autocalc spells
+  and converts durations so player spells keep their value
+- **R3 - Enchantments Refill** keeps full enchanted items full
 
 | Plugin                         | Type | What it does                                                 |
 |--------------------------------|------|--------------------------------------------------------------|
 | R3 - Core                      | Lua  | Changes game settings, skills, spell costs, prices and names |
 | R3 - Core - Crime              | ESP  | Changes the guard greeting and the Morag Tong writ script    |
 | R3 - Core - Merchant Creatures | ESP  | Lowers the gold of two merchant creatures                    |
-| R3 - Enchanters Soul Gems      | Lua  | Stocks enchanters with empty soul gems                       |
-| R3 - Enchantments Refill       | Lua  | Keeps full enchanted items full after spell cost changes     |
 | R3 - Potions Tiering           | Lua  | Sets graded potions to a magnitude and duration table        |
-| R3 - Races & Birthsigns        | ESP  | Changes race skills and abilities and birthsign abilities    |
 | R3 - Spells Compensation       | Lua  | Adjusts player spell durations and costs to the spell costs  |
+| R3 - Enchantments Refill       | Lua  | Keeps full enchanted items full after spell cost changes     |
+| R3 - Enchanters Soul Gems      | Lua  | Stocks enchanters with empty soul gems                       |
+| R3 - Races & Birthsigns        | ESP  | Rebalances race skill bonuses, race abilities and birthsigns |
 
 - Allows any combination of plugins (none needs another to load)
-- Allows turning off every R3 - Core change in Options > Scripts > R3 - Core,
-  with Vanilla and Rebalance presets
+- Allows turning off every **R3 - Core** change in Options > Scripts >
+  Remastered Rebalance Redux, with Vanilla and Rebalance presets
 - Works with vanilla, other rebalance mods, Tamriel Data and Tamriel Rebuilt
-  (all Lua plugins except R3 - Core read records and base costs from the game)
-- Keeps the R3 - Core changes Lua cannot make in two ESPs
+  (all Lua plugins except **R3 - Core** read records and base costs from the
+  game)
+- Keeps the **R3 - Core** changes Lua cannot make in two ESPs
 
 ------------------------------------------------------------
 
 ## R3 - Core.omwscripts
 
-Settings are in Options > Scripts > R3 - Core. Restart the game to apply.
+Settings are in Options > Scripts > Remastered Rebalance Redux. Restart the
+game to apply.
 
 ```
 Presets                                     Preset (Vanilla, Rebalance)
@@ -368,7 +380,7 @@ ulms juicedaw's feather                     Ulms's Juicedaw's Feather -> Ulms' J
 
 ## R3 - Core - Crime.esp
 
-Complementary plugin for R3 - Core: dialogue and mwscript changes that Lua
+Complementary plugin for **R3 - Core**: dialogue and mwscript changes that Lua
 cannot make. Use together with Crime > Harsher Crime, and disable both
 together.
 
@@ -390,7 +402,8 @@ BILL_MT_calc_legit_kills                    -1080 -> -6000
 
 ## R3 - Core - Merchant Creatures.esp
 
-Complementary plugin for R3 - Core: creature records, which Lua cannot change.
+Complementary plugin for **R3 - Core**: creature records, which Lua cannot
+change.
 
 *Merchants Gold*
 ```
@@ -399,43 +412,6 @@ mudcrab_unique                              10000 -> 1000                       
 ```
 
 - Lowers the gold of the two richest merchants to 10%
-
-------------------------------------------------------------
-
-## R3 - Enchanters Soul Gems.omwscripts
-
-Stocks enchanters with empty soul gems.
-
-```
-misc_soulgem_petty                          5                                   Petty Soul Gem
-misc_soulgem_lesser                         3                                   Lesser Soul Gem
-misc_soulgem_common                         2                                   Common Soul Gem
-```
-
-- Gives every enchanter NPC that barters misc items 5 petty, 3 lesser and 2
-  common empty soul gems
-- Tops the stock up once per game day, when the NPC becomes active or dialogue
-  with the NPC opens
-- Adds only the missing empty gems (filled gems are not counted)
-- Does NOT stock enchanters without misc barter, who cannot sell soul gems (36
-  of 410 enchanters in the Tamriel Rebuilt load order)
-
-------------------------------------------------------------
-
-## R3 - Enchantments Refill.omwscripts
-
-Keeps full enchanted items full when spell effect base costs change their
-maximum charge.
-
-- Refills items whose stored charge equals the old maximum of their enchantment
-- Does NOT touch items with less charge: used ones, or ones the content files
-  place with less charge
-- Checks each item once per change, as it is met: player inventory at load,
-  NPC, creature and container inventories and world items when they become
-  active
-- Compares with the maximum the save was played with, or for a new game and a
-  save made without this plugin, the maximum at vanilla base costs
-- Covers Cast When Used and Cast When Strikes enchantments
 
 ------------------------------------------------------------
 
@@ -474,17 +450,12 @@ Column 0.1                                  base cost below 0.14
 
 ------------------------------------------------------------
 
-## R3 - Races & Birthsigns.esp
-
-Changes 8 races and 10 birthsigns, with 29 new `raffll_*` ability, power and
-spell records. Values are in `README - Races & Birthsigns.md`.
-
-------------------------------------------------------------
-
 ## R3 - Spells Compensation.omwscripts
 
-Converts player spells (bought, or added by a book, dialogue or script) to the
-spell effect base costs the game has at startup, so they keep their value.
+Fixes non-autocalc player spells keeping their stored cost when spell effect
+base costs change (the engine reprices only autocalc spells). Converts player
+spells (bought, or added by a book, dialogue or script) to the base costs the
+game has at startup, so they keep their value.
 Works with any spell effect rebalance mod. With vanilla base costs nothing
 changes.
 
@@ -497,25 +468,69 @@ changes.
 
 ------------------------------------------------------------
 
+## R3 - Enchantments Refill.omwscripts
+
+Keeps full enchanted items full when spell effect base costs change their
+maximum charge.
+
+- Refills items whose stored charge equals the old maximum of their enchantment
+- Does NOT touch items with less charge: used ones, or ones the content files
+  place with less charge
+- Checks each item once per change, as it is met: player inventory at load,
+  NPC, creature and container inventories and world items when they become
+  active
+- Compares with the maximum the save was played with, or for a new game and a
+  save made without this plugin, the maximum at vanilla base costs
+- Covers Cast When Used and Cast When Strikes enchantments
+
+------------------------------------------------------------
+
+## R3 - Enchanters Soul Gems.omwscripts
+
+Stocks enchanters with empty soul gems.
+
+```
+misc_soulgem_petty                          5                                   Petty Soul Gem
+misc_soulgem_lesser                         3                                   Lesser Soul Gem
+misc_soulgem_common                         2                                   Common Soul Gem
+```
+
+- Gives every enchanter NPC that barters misc items 5 petty, 3 lesser and 2
+  common empty soul gems
+- Tops the stock up once per game day, when the NPC becomes active or dialogue
+  with the NPC opens
+- Adds only the missing empty gems (filled gems are not counted)
+- Does NOT stock enchanters without misc barter, who cannot sell soul gems (36
+  of 410 enchanters in the Tamriel Rebuilt load order)
+
+------------------------------------------------------------
+
+## R3 - Races & Birthsigns.esp
+
+Changes 8 races and 10 birthsigns, with 29 new `raffll_*` ability, power and
+spell records. Values are in `README - Races & Birthsigns.md`.
+
+------------------------------------------------------------
+
 ## Load Order
 
 ```
 R3 - Core.omwscripts
 R3 - Core - Crime.esp
 R3 - Core - Merchant Creatures.esp
-R3 - Enchanters Soul Gems.omwscripts
-R3 - Enchantments Refill.omwscripts
 R3 - Potions Tiering.omwscripts
-R3 - Races & Birthsigns.esp
 R3 - Spells Compensation.omwscripts
+R3 - Enchantments Refill.omwscripts
+R3 - Enchanters Soul Gems.omwscripts
+R3 - Races & Birthsigns.esp
 ```
 
-- Load R3 - Potions Tiering and R3 - Spells Compensation after R3 - Core and
-  after any other Lua mod that changes spell effect base costs (both log a
-  warning when R3 - Core loads after them)
-- R3 - Enchanters Soul Gems, R3 - Enchantments Refill and the ESPs work in any
-  position (R3 - Races & Birthsigns after other mods that change races or
-  birthsigns, if its changes should win)
+- Load **R3 - Potions Tiering** and **R3 - Spells Compensation** after
+  **R3 - Core** and after any other Lua mod that changes spell effect base
+  costs (both log a warning when **R3 - Core** loads after them)
+- **R3 - Enchanters Soul Gems**, **R3 - Enchantments Refill** and the ESPs work
+  in any position (**R3 - Races & Birthsigns** after other mods that change
+  races or birthsigns, if its changes should win)
 
 ------------------------------------------------------------
 

@@ -86,6 +86,8 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 ### Writing style
 
 - Technical, no narrative and no reasoning.
+- Plugin names in sentences and bullets are bold (`**R3 - Core**`). Not in
+  headings, the plugin table or code blocks. File names stay in backticks.
 - One effect per bullet, verb first, with the change as `from A to B` or a
   multiplier. Use `Does NOT` for a change the reader would expect but that
   does not happen. Examples:
@@ -100,8 +102,11 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 ### Layout
 
 - `## <plugin file>` per plugin, sections separated by a 60-dash divider.
-- Order: Core, its complementary ESPs, then the other plugins by name, then
-  Load Order, Requirements, Installation.
+- Order (plugin table, sections and load order): Core, its complementary
+  ESPs, Potions Tiering, Spells Compensation, Enchantments Refill, Enchanters
+  Soul Gems, Races & Birthsigns, then Load Order, Requirements, Installation.
+- The intro opens with the spell cost paragraph (Spells Compensation and
+  Enchantments Refill), the most important part of the README.
 - Core starts with the settings menu as a block: menu heading, setting name,
   choices in brackets for choice lists. No per-section setting lines.
 - `###` per area. Value blocks first, then all bullets at the bottom of the
