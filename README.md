@@ -477,19 +477,20 @@ maximum charge.
 
 ## R3 - Enchanters Soul Gems.omwscripts
 
-Stocks enchanters with empty soul gems.
+Stocks enchanters with random empty soul gems.
 
 ```
-misc_soulgem_petty                          5                                   Petty Soul Gem
-misc_soulgem_lesser                         3                                   Lesser Soul Gem
-misc_soulgem_common                         2                                   Common Soul Gem
+misc_soulgem_petty                          0-5                                 Petty Soul Gem
+misc_soulgem_lesser                         0-3                                 Lesser Soul Gem
+misc_soulgem_common                         0-2                                 Common Soul Gem
+misc_soulgem_greater                        0-1                                 Greater Soul Gem
+misc_soulgem_grand                          0-1                                 Grand Soul Gem
 ```
 
-- Gives every enchanter NPC that barters misc items 5 petty, 3 lesser and 2
-  common empty soul gems
-- Tops the stock up once per game day, when the NPC becomes active or dialogue
-  with the NPC opens
-- Adds only the missing empty gems (filled gems are not counted)
+- Gives every enchanter NPC that barters misc items a random stock of empty
+  soul gems (at least one)
+- Restocks only when all empty soul gems are sold, checked once per game day
+- Counts every empty soul gem the enchanter has, also ones the player sold
 - Does NOT stock enchanters without misc barter, who cannot sell soul gems (36
   of 410 enchanters in the Tamriel Rebuilt load order)
 
