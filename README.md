@@ -4,7 +4,7 @@ A modular rebalance of Morrowind for OpenMW. Every plugin is independent and
 every feature can be turned off.
 
 Changing spell effect base costs reprices autocalc spells, but non-autocalc
-spells keep their stored cost and full enchanted items become partly empty.
+spells keep their stored cost and full enchanted items keep their old charge.
 Two plugins fix this for any base costs in the game (**R3 - Core** or another
 mod):
 
@@ -18,13 +18,12 @@ mod):
 | R3 - Core - Crime              | ESP  | Changes the guard greeting and the Morag Tong writ script    |
 | R3 - Core - Merchant Creatures | ESP  | Lowers the gold of two merchant creatures                    |
 | R3 - Potions Tiering           | Lua  | Sets graded potions to a magnitude and duration table        |
-| R3 - Spells Compensation       | Lua  | Adjusts player spell durations and costs to the spell costs  |
+| R3 - Spells Compensation       | Lua  | Adjusts player spell durations or spell costs                |
 | R3 - Enchantments Refill       | Lua  | Keeps full enchanted items full after spell cost changes     |
 | R3 - Enchanters Soul Gems      | Lua  | Stocks enchanters with empty soul gems                       |
 | R3 - Starting Spells           | Lua  | Replaces three expensive starting spells with cheaper ones   |
 | R3 - Races & Birthsigns        | ESP  | Rebalances race skill bonuses, race abilities and birthsigns |
 
-- Allows any combination of plugins (none needs another to load)
 - Allows turning off every **R3 - Core** change in Options > Scripts >
   Remastered Rebalance Redux, with Vanilla and Rebalance presets
 - Works with vanilla, other rebalance mods, Tamriel Data and Tamriel Rebuilt
@@ -104,7 +103,7 @@ fMinWalkSpeedCreature                       5           6.25        7.5
 fMaxWalkSpeedCreature                       300         375         450
 ```
 
-- Raises walk, run and swim speed by 25% for everyone
+- Raises walk, run and swim speed by 25% or 50% for everyone
 - Does NOT change levitation speed
 
 ### Barter
@@ -114,7 +113,7 @@ fMaxWalkSpeedCreature                       300         375         450
 fBarterGoldResetDelay                       1           24          720
 ```
 
-- Raises the time it takes for a merchant's gold to reset from 1 day to 30 days
+- Makes merchant gold reset every 30 days instead of every day
 
 ### Travel
 
@@ -152,8 +151,8 @@ Rank 10 attributes                          35 -> 55
 
 - Raises the favoured attribute requirements of the top five ranks
 - Does NOT change skill or reputation requirements
-- Covers the ten joinable vanilla factions and the East Empire Company (its
-  last rank, 9, needs 55)
+- Covers the ten joinable vanilla factions and the East Empire Company (rank 9
+  needs 55)
 
 ### Pickpocket
 
@@ -218,10 +217,9 @@ trap_shock_killer                           5 -> 88                             
 trap_poison_killer                          16 -> 169                           Master Poison Trap
 ```
 
-- Makes traps more difficult to disarm depending on the spell cost of the trap
-- Raises the cost of common trap spells
-- Recalculates trap spell costs from the vanilla spell cost formula, with
-  vanilla base costs (the stored vanilla costs were far below it)
+- Makes traps more difficult to disarm, more so for stronger traps
+- Raises the spell cost of common traps to match their strength (vanilla
+  costs were far too low)
 
 ### Alchemy
 
@@ -373,17 +371,17 @@ ulms juicedaw's feather                     Ulms's Juicedaw's Feather -> Ulms' J
 
 - Changes the magicka cost of every spell, scroll and enchantment that uses
   these effects
-- Raises the damage ratio of elemental shields from 1/10 magnitude to 1/1
+- Makes elemental shields hit attackers 10x harder
 - Renames six spells so their names are consistent and unique
 - Fixes three misspelled spell names
+- Renames the SlowFall effect to Slowfall
 
 ------------------------------------------------------------
 
 ## R3 - Core - Crime.esp
 
 Complementary plugin for **R3 - Core**: dialogue and mwscript changes that Lua
-cannot make. Use together with Crime > Harsher Crime, and disable both
-together.
+cannot make. Enable or disable it together with Crime > Harsher Crime.
 
 *Guard Greeting*
 ```
@@ -406,7 +404,7 @@ BILL_MT_calc_legit_kills                    -1080 -> -6000
 Complementary plugin for **R3 - Core**: creature records, which Lua cannot
 change.
 
-*Merchants Gold*
+*Merchant Gold*
 ```
 scamp_creeper                               5000 -> 500                         Creeper
 mudcrab_unique                              10000 -> 1000                       Mudcrab
@@ -442,9 +440,9 @@ Column 0.1                                  base cost below 0.14
 - Sets every graded single-effect potion (id ending in _b, _c, _s, _q, _e) to
   the magnitude and duration of its grade and column
 - Picks the column nearest to the effect base cost
-- Uses the column of base cost / 40 for effects without magnitude (Paralyze,
-  Silence, Invisibility, Water Breathing, ...), duration only
-- Uses magnitude from column 1 for Damage effects and keeps their duration
+- Sets only the duration of effects without magnitude (Paralyze, Silence,
+  Invisibility, Water Breathing, ...)
+- Sets only the magnitude of Damage effects
 - Does NOT tier Fire, Frost and Shock Damage, Poison, effects without duration,
   multi-effect potions or potions with a magnitude range
 - Does NOT change potion value
@@ -453,18 +451,15 @@ Column 0.1                                  base cost below 0.14
 
 ## R3 - Spells Compensation.omwscripts
 
-Fixes non-autocalc player spells keeping their stored cost when spell effect
-base costs change (the engine reprices only autocalc spells). Converts player
-spells (bought, or added by a book, dialogue or script) to the base costs the
-game has at startup, so they keep their value.
+Converts player spells (bought, or added by a book, dialogue or script) to new
+spell effect base costs. The engine recalculates the spell cost of autocalc
+spells only.
 Works with any spell effect rebalance mod. With vanilla base costs nothing
 changes.
 
-- Multiplies the duration by the base cost change when it is a whole factor and
-  the result is a whole number of seconds (Feather 1 -> 0.1: 10s -> 100s)
-- Keeps the duration when it is not (Fire Damage 5 -> 8, 3s x 1/2 = 1.5s)
-- Rescales the stored cost of non-autocalc spells by the engine cost formula
-- Does NOT change autocalc spells beyond the duration (the engine prices them)
+- Scales the spell duration to keep the spell cost (Feather 10s -> 100s), or
+  recalculates the spell cost from the new base costs
+- Does NOT change magnitude, area or range
 - Covers 688 spells of vanilla, Tamriel Data and Tamriel Rebuilt
 
 ------------------------------------------------------------
@@ -474,14 +469,8 @@ changes.
 Keeps full enchanted items full when spell effect base costs change their
 maximum charge.
 
-- Refills items whose stored charge equals the old maximum of their enchantment
-- Does NOT touch items with less charge: used ones, or ones the content files
-  place with less charge
-- Checks each item once per change, as it is met: player inventory at load,
-  NPC, creature and container inventories and world items when they become
-  active
-- Compares with the maximum the save was played with, or for a new game and a
-  save made without this plugin, the maximum at vanilla base costs
+- Refills items that were full before the change
+- Does NOT touch items with less charge
 - Covers Cast When Used and Cast When Strikes enchantments
 
 ------------------------------------------------------------

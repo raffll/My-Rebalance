@@ -200,9 +200,6 @@ M.GROUPS = {
     { -- [Magic]
         key = "spellNames",
         spellNames = require('scripts.R3CoreLua.spellnames'),
-    },
-    { -- [Magic]
-        key = "slowfall",
         gmsts = {
             sEffectSlowFall = "Slowfall",
         },

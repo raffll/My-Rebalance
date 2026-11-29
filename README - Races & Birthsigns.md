@@ -8,6 +8,7 @@
 
 ### High Elf -> Altmer
 
+*Skill Bonuses*
 ```
 Alchemy                                     10
 Alteration                                  5
@@ -55,6 +56,7 @@ Abilities
 
 ### Argonian
 
+*Skill Bonuses*
 ```
 Alchemy                                     5
 Athletics                                   15 -> 5
@@ -98,6 +100,7 @@ Abilities
 
 ### Wood Elf -> Bosmer
 
+*Skill Bonuses*
 ```
 Acrobatics                                  5
 Alchemy                                     5
@@ -137,6 +140,7 @@ Powers
 
 ### Dark Elf -> Dunmer
 
+*Skill Bonuses*
 ```
 Athletics                                   5
 Destruction                                 10
@@ -147,6 +151,7 @@ Mysticism                                   5
 Short Blade                                 10
 ```
 
+*Vanilla*
 ```
 Abilities
     Resist Fire
@@ -161,6 +166,7 @@ Powers
 
 ### Imperial
 
+*Skill Bonuses*
 ```
 Blunt Weapon                                5
 Hand To Hand                                5
@@ -195,6 +201,7 @@ Powers
 
 ### Khajiit
 
+*Skill Bonuses*
 ```
 Acrobatics                                  15 -> 5
 Athletics                                   5
@@ -225,7 +232,7 @@ Abilities
         Fortify Attribute: Luck             10
     Feline Grace
         Jump                                5
-        SlowFall                            1
+        Slowfall                            1
     Eye of Night
         Night Eye                           25
 
@@ -238,6 +245,7 @@ Powers
 
 ### Nord
 
+*Skill Bonuses*
 ```
 Axe                                         10
 Blunt Weapon                                10
@@ -280,6 +288,7 @@ Powers
 
 ### Orc -> Orsimer
 
+*Skill Bonuses*
 ```
 Armorer                                     10
 Axe                                         5
@@ -522,6 +531,7 @@ Powers
 
 ### The Warrior
 
+*Vanilla*
 ```
 Abilities
     Warwyrd

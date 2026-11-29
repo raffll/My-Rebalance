@@ -7,7 +7,7 @@ rejected.
 
 ## Code
 
-### 1. [ ] Slowfall rename cannot be turned off
+### 1. [x] Slowfall rename cannot be turned off
 
 `sEffectSlowFall` (SlowFall -> Slowfall) is its own group in
 `scripts/R3CoreLua/data.lua` (`key = "slowfall"`) with no menu setting, so it is
@@ -19,7 +19,7 @@ Proposed: move it into the Magic > Spell Names group (`spellNames`).
 
 ## README.md
 
-### 2. [ ] Intro paragraph: enchanted items
+### 2. [x] Intro paragraph: enchanted items
 
 Current:
 ```
@@ -31,7 +31,7 @@ Proposed:
 spells keep their stored cost and full enchanted items keep their old charge.
 ```
 
-### 3. [ ] Intro bullet: duplicate of the opening line
+### 3. [x] Intro bullet: duplicate of the opening line
 
 Current:
 ```
@@ -40,7 +40,7 @@ Current:
 
 Proposed: remove (the opening line says "Every plugin is independent").
 
-### 4. [ ] Plugin table: Spells Compensation row
+### 4. [x] Plugin table: Spells Compensation row
 
 Current:
 ```
@@ -52,7 +52,7 @@ Proposed:
 Adjusts player spell durations and costs to the base costs
 ```
 
-### 5. [ ] Movement bullet
+### 5. [x] Movement bullet
 
 Current:
 ```
@@ -64,7 +64,7 @@ Proposed:
 - Raises walk, run and swim speed by 25% or 50% for everyone
 ```
 
-### 6. [ ] Barter bullet
+### 6. [x] Barter bullet
 
 Current:
 ```
@@ -76,7 +76,7 @@ Proposed:
 - Makes merchant gold reset every 30 days instead of every day
 ```
 
-### 7. [ ] Factions bullet
+### 7. [x] Factions bullet
 
 Current:
 ```
@@ -90,7 +90,7 @@ Proposed:
   needs 55)
 ```
 
-### 8. [ ] Traps bullets
+### 8. [x] Traps bullets
 
 Current:
 ```
@@ -107,7 +107,7 @@ Proposed:
   costs were far too low)
 ```
 
-### 9. [ ] Elemental shields bullet
+### 9. [x] Elemental shields bullet
 
 Current:
 ```
@@ -119,14 +119,14 @@ Proposed:
 - Makes elemental shields hit attackers 10x harder
 ```
 
-### 10. [ ] Slowfall bullet (after item 1)
+### 10. [x] Slowfall bullet (after item 1)
 
 Proposed, added to the Magic bullets:
 ```
 - Renames the SlowFall effect to Slowfall
 ```
 
-### 11. [ ] Core - Crime intro
+### 11. [x] Core - Crime intro
 
 Current:
 ```
@@ -139,13 +139,13 @@ Proposed:
 Use it with Crime > Harsher Crime and disable both at once.
 ```
 
-### 12. [ ] Merchant Creatures label
+### 12. [x] Merchant Creatures label
 
 Current: `*Merchants Gold*`
 
 Proposed: `*Merchant Gold*`
 
-### 13. [ ] Potions Tiering bullets
+### 13. [x] Potions Tiering bullets
 
 Current:
 ```
@@ -161,7 +161,7 @@ Proposed:
 - Sets only the magnitude of Damage effects
 ```
 
-### 14. [ ] Spells Compensation opening
+### 14. [x] Spells Compensation opening
 
 Current:
 ```
@@ -182,7 +182,7 @@ Works with any spell effect rebalance mod. With vanilla base costs nothing
 changes.
 ```
 
-### 15. [ ] Spells Compensation bullets
+### 15. [x] Spells Compensation bullets
 
 Current:
 ```
@@ -210,7 +210,7 @@ Reason: the current example is wrong (Fire Damage is x 0.625, not x 1/2, and
 its duration is never changed) and "multiplies by the base cost change" is the
 inverse of what happens.
 
-### 16. [ ] Enchantments Refill bullets
+### 16. [x] Enchantments Refill bullets
 
 Current:
 ```
@@ -241,13 +241,13 @@ Proposed:
 
 ## README - Races & Birthsigns.md
 
-### 17. [ ] Block labels
+### 17. [x] Block labels
 
 - *Current* -> *R3*
 - Add `*Skill Bonuses*` above the skill blocks
 - Add `*Unchanged*` above the Dunmer and The Warrior ability blocks
 
-### 18. [ ] Khajiit effect name
+### 18. [x] Khajiit effect name
 
 Current: `SlowFall` in Feline Grace
 
