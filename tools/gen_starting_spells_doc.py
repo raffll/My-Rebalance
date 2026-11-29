@@ -57,6 +57,11 @@ def round5(m: int) -> int:
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dir", default=gc.DEFAULT_MASTER_DIR,
+                    help="Folder with the tes3conv JSON exports of the masters")
+    master_dir = ap.parse_args().dir
     text = open(COSTS_LUA, encoding="utf-8").read()
     block = text.split("M.EFFECTS = {", 1)[1].split("\n}", 1)[0]
     r3 = {k: float(v) for k, v in re.findall(r'\["(\w+)"\] = ([\d.]+),', block)}
@@ -66,7 +71,7 @@ def main() -> int:
     spells: dict[str, dict] = {}
     cost_mult = 0.5
     for m in MASTERS:
-        path = os.path.join(gc.DEFAULT_MASTER_DIR, m)
+        path = os.path.join(master_dir, m)
         if not os.path.exists(path):
             continue
         for o in gc.read_records(path):

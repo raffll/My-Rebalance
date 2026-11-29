@@ -21,6 +21,7 @@ mod):
 | R3 - Spells Compensation       | Lua  | Adjusts player spell durations and costs to the spell costs  |
 | R3 - Enchantments Refill       | Lua  | Keeps full enchanted items full after spell cost changes     |
 | R3 - Enchanters Soul Gems      | Lua  | Stocks enchanters with empty soul gems                       |
+| R3 - Starting Spells           | Lua  | Replaces three expensive starting spells with cheaper ones   |
 | R3 - Races & Birthsigns        | ESP  | Rebalances race skill bonuses, race abilities and birthsigns |
 
 - Allows any combination of plugins (none needs another to load)
@@ -505,6 +506,23 @@ misc_soulgem_common                         2                                   
 
 ------------------------------------------------------------
 
+## R3 - Starting Spells.omwscripts
+
+*Starting Spells*
+```
+exhausting touch -> ironhand                75 -> 6                             Exhausting Touch -> Ironhand
+feet of notorgo -> skylamp's shadow         45 -> 19                            Feet of Notorgo -> Skylamp's Shadow
+tap energy -> absorb health [ranged]        180 -> 8                            Tap Energy -> Absorb Health [Ranged]
+```
+
+- Replaces three expensive starting spells with spells of the same role that
+  cost 5 to 30 magicka (costs above at vanilla base costs)
+- Does NOT change any spell values, only which spells can be picked as
+  starting spells
+- Applies to new games only (starting spells are picked at character creation)
+
+------------------------------------------------------------
+
 ## R3 - Races & Birthsigns.esp
 
 Changes 8 races and 10 birthsigns, with 29 new `raffll_*` ability, power and
@@ -522,15 +540,17 @@ R3 - Potions Tiering.omwscripts
 R3 - Spells Compensation.omwscripts
 R3 - Enchantments Refill.omwscripts
 R3 - Enchanters Soul Gems.omwscripts
+R3 - Starting Spells.omwscripts
 R3 - Races & Birthsigns.esp
 ```
 
 - Load **R3 - Potions Tiering** and **R3 - Spells Compensation** after
   **R3 - Core** and after any other Lua mod that changes spell effect base
   costs (both log a warning when **R3 - Core** loads after them)
-- **R3 - Enchanters Soul Gems**, **R3 - Enchantments Refill** and the ESPs work
-  in any position (**R3 - Races & Birthsigns** after other mods that change
-  races or birthsigns, if its changes should win)
+- **R3 - Enchantments Refill**, **R3 - Enchanters Soul Gems**,
+  **R3 - Starting Spells** and the ESPs work in any position
+  (**R3 - Races & Birthsigns** after other mods that change races or
+  birthsigns, if its changes should win)
 
 ------------------------------------------------------------
 

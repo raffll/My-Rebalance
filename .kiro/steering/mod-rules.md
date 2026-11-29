@@ -104,7 +104,8 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 - `## <plugin file>` per plugin, sections separated by a 60-dash divider.
 - Order (plugin table, sections and load order): Core, its complementary
   ESPs, Potions Tiering, Spells Compensation, Enchantments Refill, Enchanters
-  Soul Gems, Races & Birthsigns, then Load Order, Requirements, Installation.
+  Soul Gems, Starting Spells, Races & Birthsigns, then Load Order,
+  Requirements, Installation.
 - The intro opens with the spell cost paragraph (Spells Compensation and
   Enchantments Refill), the most important part of the README.
 - Core starts with the settings menu as a block: menu heading, setting name,
