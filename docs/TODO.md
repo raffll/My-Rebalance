@@ -9,7 +9,7 @@ Work that is not in the mod yet, with the values of the removed plugins.
 | R3 - Optional - Morag Tong Polished | blocked: mwscript        |
 | Hand changes from main              | list only                |
 
-The removed ESP plugins are in git history on branch `3.0`: Enchantments and
+The removed ESP plugins are in git history: Enchantments and
 Creatures up to `3ad4af2`, Morag Tong Polished up to `2a19792`. Port them as
 Lua plugins where the API allows it, following the mod rules in steering.
 
