@@ -106,8 +106,9 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
   ESPs, Potions Tiering, Spells Compensation, Enchantments Refill, Enchanters
   Soul Gems, Starting Spells, Races & Birthsigns, then Load Order,
   Requirements, Installation.
-- The intro opens with the spell cost paragraph (Spells Compensation and
-  Enchantments Refill), the most important part of the README.
+- The intro opens with the base cost paragraph (Potions Tiering, Spells
+  Compensation and Enchantments Refill), the most important part of the
+  README.
 - Core starts with the settings menu as a block: menu heading, setting name,
   choices in brackets for choice lists. No per-section setting lines.
 - `###` per area. Value blocks first, then all bullets at the bottom of the

@@ -3,14 +3,16 @@
 A modular rebalance of Morrowind for OpenMW. Every plugin is independent and
 every feature can be turned off.
 
-Changing spell effect base costs reprices autocalc spells, but non-autocalc
-spells keep their stored cost and full enchanted items keep their old charge.
-Two plugins fix this for any base costs in the game (**R3 - Core** or another
-mod):
+Three plugins follow the spell effect base costs in the game (**R3 - Core**
+or another mod):
 
+- **R3 - Potions Tiering** sets every graded potion (Bargain to Exclusive) to
+  one magnitude and duration table, scaled by the effect base cost
 - **R3 - Spells Compensation** rescales the stored cost of non-autocalc spells
-  and converts durations so player spells keep their value
-- **R3 - Enchantments Refill** keeps full enchanted items full
+  or converts durations so player spells keep their value after spell effect
+  base costs change
+- **R3 - Enchantments Refill** keeps full enchanted items full (previously
+  they kept their old charge when base costs changed)
 
 | Plugin                         | Type | What it does                                                 |
 |--------------------------------|------|--------------------------------------------------------------|
