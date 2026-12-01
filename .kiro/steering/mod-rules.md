@@ -14,6 +14,8 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
   on when its `.omwscripts` file is enabled. A plugin that must change game
   objects (items, inventories) uses one `GLOBAL:` script instead, and keeps its
   progress in its save data.
+- A change to the player's live stats (not records) goes in R3 - Core's
+  `PLAYER:` script. It reads its setting live and applies without a restart.
 - Only R3 - Core has settings. They are read from player storage at startup and
   apply after a restart. Each Core change is a Yes/No setting (default Yes) or
   a choice list. Off keeps the value the load order provides.

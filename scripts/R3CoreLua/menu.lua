@@ -34,6 +34,10 @@ local special = {
         renderer = 'checkbox', name = 'hide_no_charge_name', description = 'hide_no_charge_description',
         default = true,
     },
+    [settings.STATE_HEALTH] = {
+        renderer = 'checkbox', name = 'state_health_name', description = 'state_health_description',
+        default = true,
+    },
 }
 
 I.Settings.registerGroup {

@@ -6,11 +6,12 @@ local M = {
     WALK_SPEED = 'walkSpeed',
     BARTER_RESET = 'barterReset',
     HIDE_NO_CHARGE = 'hideNoChargeMessage',
+    STATE_HEALTH = 'stateHealth',
 }
 -- Settings page headings, in page order (README order). Each heading is one
 -- settings group (storage section `key`); `name` is its l10n key.
 M.CATEGORIES = {
-    { key = 'SettingsR3CoreCharacter', name = 'cat_character', settings = { 'health', 'skills' } },
+    { key = 'SettingsR3CoreCharacter', name = 'cat_character', settings = { 'health', M.STATE_HEALTH, 'skills' } },
     { key = 'SettingsR3CoreMovement', name = 'cat_movement', settings = { M.WALK_SPEED } },
     { key = 'SettingsR3CoreBarter', name = 'cat_barter', settings = { M.BARTER_RESET, 'travel' } },
     { key = 'SettingsR3CoreCrime', name = 'cat_crime', settings = { 'crime' } },
@@ -32,7 +33,7 @@ M.VANILLA = { [M.WALK_SPEED] = 'vanilla', [M.BARTER_RESET] = 'day' }
 -- Yes/No value groups (data.GROUPS keys): every setting on the page except the
 -- special ones below.
 local SPECIAL = { [M.BASE_COSTS] = true, [M.WALK_SPEED] = true, [M.BARTER_RESET] = true,
-    [M.HIDE_NO_CHARGE] = true }
+    [M.HIDE_NO_CHARGE] = true, [M.STATE_HEALTH] = true }
 M.TOGGLES = {}
 for _, c in ipairs(M.CATEGORIES) do
     for _, key in ipairs(c.settings) do

@@ -38,12 +38,13 @@ or another mod):
 ## R3 - Core.omwscripts
 
 Settings are in Options > Scripts > Remastered Rebalance Redux. Restart the
-game to apply.
+game to apply (State-Based Health applies at once).
 
 ```
 Presets                                     Preset (Vanilla, Rebalance)
 
 Character                                   Slower Health Gain
+                                            State-Based Health
                                             Skill Changes
 Movement                                    Movement Speed (Vanilla, +25%, +50%)
 Barter & Travel                             Merchant Gold Reset (Hour, Day, Month)
@@ -77,6 +78,14 @@ fLevelUpHealthEndMult                       0.1 -> 0.05
 ```
 
 - Halves the health gained at level-up, from 10% of Endurance to 5%
+- State-Based Health: keeps maximum health equal to (base Strength + base
+  Endurance) / 2 + level-ups x base Endurance x fLevelUpHealthEndMult, so
+  raising Endurance also raises the health of every earlier level
+- Updates at once when base Strength, base Endurance or the level changes,
+  and keeps the damage taken
+- Does NOT count Fortify, Drain or Damage Attribute effects (Fortify Health
+  still adds on top)
+- Applies to the player only
 
 ### Skills
 
