@@ -34,6 +34,11 @@ local special = {
         renderer = 'checkbox', name = 'hide_no_charge_name', description = 'hide_no_charge_description',
         default = true,
     },
+    [settings.HEALTH_GAIN] = {
+        renderer = 'select', name = 'health_gain_name', description = 'health_gain_description',
+        argument = { l10n = 'R3Core', items = { 'vanilla', 'p75', 'p50' } },
+        default = data.HEALTH_GAIN_DEFAULT,
+    },
     [settings.STATE_HEALTH] = {
         renderer = 'checkbox', name = 'state_health_name', description = 'state_health_description',
         default = true,

@@ -160,6 +160,16 @@ local function onContentFilesLoaded()
             end)
         end
     end
+    local gain = setting(settings.HEALTH_GAIN, data.HEALTH_GAIN_DEFAULT)
+    if gain == settings.VANILLA[settings.HEALTH_GAIN] then
+        log('health gain: vanilla value kept')
+    else
+        local share = data.HEALTH_GAIN[gain] or data.HEALTH_GAIN[data.HEALTH_GAIN_DEFAULT]
+        try('GMST', 'fLevelUpHealthEndMult', function()
+            content.gameSettings.records.fLevelUpHealthEndMult = share
+            applied = applied + 1
+        end)
+    end
     local reset = setting(settings.BARTER_RESET, data.BARTER_RESET_DEFAULT)
     if reset == settings.VANILLA[settings.BARTER_RESET] then
         log('merchant gold reset: vanilla value kept')

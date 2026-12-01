@@ -21,6 +21,7 @@ $files = @(Get-ChildItem "R3 - *.omwscripts", "R3 - *.esp" |
     Where-Object { $_.Name -notlike "*.omwscripts.esp" } |
     ForEach-Object { $_.Name })
 $files += Get-ChildItem "README*.md" | ForEach-Object { $_.Name }
+$files += "CHANGELOG.md"
 $files += "scripts", "l10n"
 
 New-Item -ItemType Directory -Force (Split-Path $Zip) | Out-Null

@@ -43,7 +43,7 @@ game to apply (State-Based Health applies at once).
 ```
 Presets                                     Preset (Vanilla, Rebalance)
 
-Character                                   Slower Health Gain
+Character                                   Health Gain (Vanilla, 75%, 50%)
                                             State-Based Health
                                             Skill Changes
 Movement                                    Movement Speed (Vanilla, +25%, +50%)
@@ -66,18 +66,19 @@ Magic                                       Rebalanced Spell Costs
                                             Spell Names
 ```
 
-All settings are on by default. Movement Speed defaults to +25%, Merchant Gold
-Reset to Month. Choosing a preset sets every setting at once: Rebalance to
-these defaults, Vanilla to off (Movement Speed Vanilla, Merchant Gold Reset
-Day).
+All settings are on by default. Health Gain defaults to 50%, Movement Speed to
++25%, Merchant Gold Reset to Month. Choosing a preset sets every setting at
+once: Rebalance to these defaults, Vanilla to off (Health Gain and Movement
+Speed Vanilla, Merchant Gold Reset Day).
 
 ### Health
 
 ```
-fLevelUpHealthEndMult                       0.1 -> 0.05
+                                            Vanilla     75%         50%
+fLevelUpHealthEndMult                       0.1         0.075       0.05
 ```
 
-- Halves the health gained at level-up, from 10% of Endurance to 5%
+- Lowers the health gained at level-up from 10% of Endurance to 7.5% or 5%
 - State-Based Health: keeps maximum health equal to (base Strength + base
   Endurance) / 2 + level-ups x base Endurance x fLevelUpHealthEndMult, so
   raising Endurance also raises the health of every earlier level

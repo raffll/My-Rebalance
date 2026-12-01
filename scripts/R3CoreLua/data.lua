@@ -15,6 +15,10 @@ M.WALK_SPEED_DEFAULT = 'plus25'
 -- Merchant gold reset (menu choice): fBarterGoldResetDelay, in hours.
 M.BARTER_RESET = { hour = 1, day = 24, month = 720 }
 M.BARTER_RESET_DEFAULT = 'month'
+-- Health gain per level (menu choice): fLevelUpHealthEndMult, the share of
+-- Endurance added at level-up (vanilla 0.1). "vanilla" keeps the load order value.
+M.HEALTH_GAIN = { p75 = 0.075, p50 = 0.05 }
+M.HEALTH_GAIN_DEFAULT = 'p50'
 -- Message hidden by the menu option: GMST id, set to an empty string. The engine
 -- shows "#{sMagicInsufficientCharge}"; a string GMST is replaced by its text, so
 -- the box gets no text and a display time of 0 (length x time per character) and
@@ -78,12 +82,6 @@ M.EFFECTS = {
 -- (id -> name, skipped when the potion is not loaded), spellNames, factionRanks
 -- (faction id -> rank -> attribute values, missing factions skipped).
 M.GROUPS = {
-    { -- [Health]
-        key = "health",
-        gmsts = {
-            fLevelUpHealthEndMult = 0.05,
-        },
-    },
     { -- [Skills]
         key = "skills",
         skills = {

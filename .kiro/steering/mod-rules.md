@@ -131,6 +131,16 @@ Rendered as `mag/dur/ft/range [cost]`: magnitude (`n` or `min-max`), `/<n>s`,
 area and cost are shown on both sides when they differ and on neither when
 equal. Magnitude and duration are always shown.
 
+## 2a. Changelog
+
+- `CHANGELOG.md` (repo root) ships with the mod. Every user-visible change gets
+  an entry in the same change, under the newest version heading.
+- Versions: `## [3.1]`, `## [3.2]`, ... Entries are grouped by plugin
+  (`### R3 - Core`) in the README plugin order.
+- Tags: `[NEW]` new feature, `[CHANGE]` works differently, `[FIX]` was broken,
+  `[REMOVE]` gone. One entry per change, written like the README bullets.
+- Past entries stay as they are.
+
 ## 3. Data Sources
 
 - The tes3conv JSON exports of the masters are read-only references. Never
