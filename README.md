@@ -3,76 +3,77 @@
 A modular rebalance of Morrowind for OpenMW. Every plugin is independent and
 every feature can be turned off.
 
-Three plugins follow the spell effect base costs in the game (**R3 - Core**
-or another mod):
+- **R3 - Core** (Lua) changes game settings, skills, spell costs, prices and
+  names, each of which can be turned off in Options > Scripts > Remastered
+  Rebalance Redux (with Vanilla and Rebalance presets)
+- **R3 - Core - Crime** (ESP) changes the guard greeting and the Morag Tong
+  writ script, which Lua cannot change
+- **R3 - Core - Merchant Creatures** (ESP) lowers the gold of two merchant
+  creatures, which Lua cannot change
+- **R3 - Potions Tiering** (Lua) sets every graded potion (Bargain to
+  Exclusive) to one magnitude and duration table, scaled by the effect base
+  cost
+- **R3 - Spells Compensation** (Lua) rescales the stored cost of non-autocalc
+  spells or converts durations, so player spells keep their value after spell
+  effect base costs change
+- **R3 - Enchantments Refill** (Lua) keeps full enchanted items full when base
+  costs change (previously they kept their old charge)
+- **R3 - Enchanters Soul Gems** (Lua) stocks enchanters with empty soul gems
+- **R3 - Starting Spells** (Lua) replaces three expensive starting spells with
+  cheaper ones
+- **R3 - Races & Birthsigns** (ESP) rebalances race skill bonuses, race
+  abilities and birthsigns
 
-- **R3 - Potions Tiering** sets every graded potion (Bargain to Exclusive) to
-  one magnitude and duration table, scaled by the effect base cost
-- **R3 - Spells Compensation** rescales the stored cost of non-autocalc spells
-  or converts durations so player spells keep their value after spell effect
-  base costs change
-- **R3 - Enchantments Refill** keeps full enchanted items full (previously
-  they kept their old charge when base costs changed)
-
-| Plugin                         | Type | What it does                                                 |
-|--------------------------------|------|--------------------------------------------------------------|
-| R3 - Core                      | Lua  | Changes game settings, skills, spell costs, prices and names |
-| R3 - Core - Crime              | ESP  | Changes the guard greeting and the Morag Tong writ script    |
-| R3 - Core - Merchant Creatures | ESP  | Lowers the gold of two merchant creatures                    |
-| R3 - Potions Tiering           | Lua  | Sets graded potions to a magnitude and duration table        |
-| R3 - Spells Compensation       | Lua  | Adjusts player spell durations or spell costs                |
-| R3 - Enchantments Refill       | Lua  | Keeps full enchanted items full after spell cost changes     |
-| R3 - Enchanters Soul Gems      | Lua  | Stocks enchanters with empty soul gems                       |
-| R3 - Starting Spells           | Lua  | Replaces three expensive starting spells with cheaper ones   |
-| R3 - Races & Birthsigns        | ESP  | Rebalances race skill bonuses, race abilities and birthsigns |
-
-- Allows turning off every **R3 - Core** change in Options > Scripts >
-  Remastered Rebalance Redux, with Vanilla and Rebalance presets
-- Works with vanilla, other rebalance mods, Tamriel Data and Tamriel Rebuilt
-  (all Lua plugins except **R3 - Core** read records and base costs from the
-  game)
-- Keeps the **R3 - Core** changes Lua cannot make in two ESPs
+All Lua plugins except **R3 - Core** read records and spell effect base costs
+from the game, whether **R3 - Core** or another mod set them, so they work with
+vanilla, other rebalance mods, Tamriel Data and Tamriel Rebuilt.
 
 ------------------------------------------------------------
 
-## R3 - Core.omwscripts
+## R3 - Core
 
 Settings are in Options > Scripts > Remastered Rebalance Redux. Restart the
 game to apply (State-Based Health applies at once).
 
-```
-Presets                                     Preset (Vanilla, Rebalance)
+- Presets
+  - `Preset` (Vanilla, Rebalance)
+- Character
+  - `Health Gain` (Vanilla, 75%, 50%), default 50%
+  - `State-Based Health`
+  - `Skill Changes`
+- Movement
+  - `Movement Speed` (Vanilla, +25%, +50%), default +25%
+- Barter & Travel
+  - `Merchant Gold Reset` (Hour, Day, Month), default Month
+  - `Pricier Guild Travel`
+- Crime
+  - `Harsher Crime`
+- Factions
+  - `Harder Faction Ranks`
+- Thievery
+  - `Easier Pickpocket`
+  - `Harder Locks`
+  - `Open Spell Changes`
+  - `Harder Traps`
+- Alchemy
+  - `Weaker Potions`
+  - `Pricier Master Apparatus`
+  - `Potion Names`
+- Enchanting
+  - `No Item Recharge`
+  - `Easier Self-Enchanting`
+  - `Hide "Not Enough Charge"`
+- Magic
+  - `Rebalanced Spell Costs`
+  - `Stronger Elemental Shields`
+  - `Spell Names`
 
-Character                                   Health Gain (Vanilla, 75%, 50%)
-                                            State-Based Health
-                                            Skill Changes
-Movement                                    Movement Speed (Vanilla, +25%, +50%)
-Barter & Travel                             Merchant Gold Reset (Hour, Day, Month)
-                                            Pricier Guild Travel
-Crime                                       Harsher Crime
-Factions                                    Harder Faction Ranks
-Thievery                                    Easier Pickpocket
-                                            Harder Locks
-                                            Open Spell Changes
-                                            Harder Traps
-Alchemy                                     Weaker Potions
-                                            Pricier Master Apparatus
-                                            Potion Names
-Enchanting                                  No Item Recharge
-                                            Easier Self-Enchanting
-                                            Hide "Not Enough Charge"
-Magic                                       Rebalanced Spell Costs
-                                            Stronger Elemental Shields
-                                            Spell Names
-```
-
-All settings are on by default. Health Gain defaults to 50%, Movement Speed to
-+25%, Merchant Gold Reset to Month. Choosing a preset sets every setting at
-once: Rebalance to these defaults, Vanilla to off (Health Gain and Movement
-Speed Vanilla, Merchant Gold Reset Day).
+All settings are on by default. Preset sets every setting at once: Rebalance
+to the defaults, Vanilla to off or the vanilla choice.
 
 ### Health
 
+*Game Settings*
 ```
                                             Vanilla     75%         50%
 fLevelUpHealthEndMult                       0.1         0.075       0.05
@@ -103,10 +104,11 @@ Recharge                                    5.0 -> 2.0
 
 - Makes Armorer count toward Endurance at level-up (instead of Strength)
 - Raises Armorer experience per successful repair by 2.5x
-- Lowers Enchant experience per recharge from 5 to 2
+- Lowers Enchant experience per recharge by 2.5x
 
 ### Movement
 
+*Game Settings*
 ```
                                             Vanilla     +25%        +50%
 fMinWalkSpeed                               100         125         150
@@ -120,15 +122,18 @@ fMaxWalkSpeedCreature                       300         375         450
 
 ### Barter
 
+*Game Settings*
 ```
                                             Hour        Day         Month
 fBarterGoldResetDelay                       1           24          720
 ```
 
-- Makes merchant gold reset every 30 days instead of every day
+- Makes merchant gold reset every hour, every day (vanilla) or every 30 days
+  (default)
 
 ### Travel
 
+*Game Settings*
 ```
 fMagesGuildTravel                           10 -> 50
 ```
@@ -137,6 +142,7 @@ fMagesGuildTravel                           10 -> 50
 
 ### Crime
 
+*Game Settings*
 ```
 iCrimeKilling                               1000 -> 5000
 iCrimeAttack                                40 -> 1000
@@ -149,10 +155,12 @@ iDaysinPrisonMod                            100 -> 500
 - Raises bounties: murder 5x, assault 25x, pickpocketing 10x, trespassing 100x
 - Does NOT change theft bounties
 - Keeps prison time the same for every crime except assault (from 1 day to 2)
+  and theft
 - Reduces prison time for theft from 1 day per 100 gold to 1 day per 500 gold
 
 ### Factions
 
+*Favoured Attribute Requirements*
 ```
 Rank 6 attributes                           31 -> 35
 Rank 7 attributes                           32 -> 40
@@ -168,6 +176,7 @@ Rank 10 attributes                          35 -> 55
 
 ### Pickpocket
 
+*Game Settings*
 ```
 iPickMaxChance                              75 -> 100
 fPickPocketMod                              0.3 -> 0.001
@@ -178,6 +187,7 @@ fPickPocketMod                              0.3 -> 0.001
 
 ### Lockpicking
 
+*Game Settings*
 ```
 fPickLockMult                               -1 -> -1.25
 ```
@@ -210,6 +220,7 @@ sc_ekashslocksplitter_en                    100 -> 80-100                       
 
 ### Traps
 
+*Game Settings*
 ```
 fTrapCostMult                               0 -> -0.75
 ```
@@ -235,6 +246,7 @@ trap_poison_killer                          16 -> 169                           
 
 ### Alchemy
 
+*Game Settings*
 ```
 fPotionStrengthMult                         0.5 -> 0.25
 ```
@@ -287,11 +299,12 @@ Standard Restore Magicka Potion             Standard Restore Magicka
 
 - Halves the magnitude, duration and value of self-made potions
 - Raises the price of Secret Master's apparatus by 5x
-- Renames graded potions to <Grade> <Effect> (Bargain Fire Shield instead of
+- Renames graded potions to `Grade Effect` (Bargain Fire Shield instead of
   Bargain Potion of Fire Shield) and fixes misspelled potion names
 
 ### Enchant
 
+*Game Settings*
 ```
 fMagicItemRechargePerSecond                 0.05 -> 0
 fEnchantmentChanceMult                      3 -> 0.6
@@ -305,6 +318,7 @@ sMagicInsufficientCharge                    "Item does not have enough charge." 
 
 ### Magic
 
+*Game Settings*
 ```
 fElementalShieldMult                        0.1 -> 1
 sEffectSlowFall                             SlowFall -> Slowfall
@@ -390,7 +404,7 @@ ulms juicedaw's feather                     Ulms's Juicedaw's Feather -> Ulms' J
 
 ------------------------------------------------------------
 
-## R3 - Core - Crime.esp
+## R3 - Core - Crime
 
 Complementary plugin for **R3 - Core**: dialogue and mwscript changes that Lua
 cannot make. Enable or disable it together with Crime > Harsher Crime.
@@ -411,7 +425,7 @@ BILL_MT_calc_legit_kills                    -1080 -> -6000
 
 ------------------------------------------------------------
 
-## R3 - Core - Merchant Creatures.esp
+## R3 - Core - Merchant Creatures
 
 Complementary plugin for **R3 - Core**: creature records, which Lua cannot
 change.
@@ -426,11 +440,12 @@ mudcrab_unique                              10000 -> 1000                       
 
 ------------------------------------------------------------
 
-## R3 - Potions Tiering.omwscripts
+## R3 - Potions Tiering
 
 Sets graded potions (Bargain to Exclusive) to a magnitude and duration tier
-table. The column comes from the effect base cost in the game.
+table. The tier comes from the effect base cost in the game.
 
+*Tiers*
 | Base cost |    10 |     5 |      2 |      1 |     0.5 |     0.2 |      0.1 |
 |-----------|------:|------:|-------:|-------:|--------:|--------:|---------:|
 | Bargain   |  1/3s |  2/6s |   3/9s |  6/18s |  10/30s |  20/60s |  60/180s |
@@ -439,19 +454,20 @@ table. The column comes from the effect base cost in the game.
 | Quality   | 4/12s | 6/18s |  8/24s | 15/45s |  30/90s | 60/180s | 150/450s |
 | Exclusive | 6/18s | 8/24s | 10/30s | 20/60s | 40/120s | 80/240s | 200/600s |
 
+*Base Cost Ranges*
 ```
-Column 10                                   base cost 7.07 and above
-Column 5                                    base cost 3.16 - 7.07
-Column 2                                    base cost 1.41 - 3.16
-Column 1                                    base cost 0.71 - 1.41
-Column 0.5                                  base cost 0.32 - 0.71
-Column 0.2                                  base cost 0.14 - 0.32
-Column 0.1                                  base cost below 0.14
+Tier 10                                     base cost 7.07 and above
+Tier 5                                      base cost 3.16 - 7.07
+Tier 2                                      base cost 1.41 - 3.16
+Tier 1                                      base cost 0.71 - 1.41
+Tier 0.5                                    base cost 0.32 - 0.71
+Tier 0.2                                    base cost 0.14 - 0.32
+Tier 0.1                                    base cost below 0.14
 ```
 
 - Sets every graded single-effect potion (id ending in _b, _c, _s, _q, _e) to
-  the magnitude and duration of its grade and column
-- Picks the column nearest to the effect base cost
+  the magnitude and duration of its grade and tier
+- Picks the tier nearest to the effect base cost
 - Sets only the duration of effects without magnitude (Paralyze, Silence,
   Invisibility, Water Breathing, ...)
 - Sets only the magnitude of Damage effects
@@ -461,22 +477,23 @@ Column 0.1                                  base cost below 0.14
 
 ------------------------------------------------------------
 
-## R3 - Spells Compensation.omwscripts
+## R3 - Spells Compensation
 
 Converts player spells (bought, or added by a book, dialogue or script) to new
 spell effect base costs. The engine recalculates the spell cost of autocalc
 spells only.
+
 Works with any spell effect rebalance mod. With vanilla base costs nothing
 changes.
 
 - Scales the spell duration to keep the spell cost (Feather 10s -> 100s), or
   recalculates the spell cost from the new base costs
 - Does NOT change magnitude, area or range
-- Covers 688 spells of vanilla, Tamriel Data and Tamriel Rebuilt
+- Covers the player spells of vanilla, Tamriel Data and Tamriel Rebuilt
 
 ------------------------------------------------------------
 
-## R3 - Enchantments Refill.omwscripts
+## R3 - Enchantments Refill
 
 Keeps full enchanted items full when spell effect base costs change their
 maximum charge.
@@ -487,10 +504,11 @@ maximum charge.
 
 ------------------------------------------------------------
 
-## R3 - Enchanters Soul Gems.omwscripts
+## R3 - Enchanters Soul Gems
 
 Stocks enchanters with random empty soul gems.
 
+*Soul Gem Stock*
 ```
 misc_soulgem_petty                          0-5                                 Petty Soul Gem
 misc_soulgem_lesser                         0-3                                 Lesser Soul Gem
@@ -503,12 +521,11 @@ misc_soulgem_grand                          0-1                                 
   soul gems (at least one)
 - Restocks only when all empty soul gems are sold, checked once per game day
 - Counts every empty soul gem the enchanter has, also ones the player sold
-- Does NOT stock enchanters without misc barter, who cannot sell soul gems (36
-  of 410 enchanters in the Tamriel Rebuilt load order)
+- Does NOT stock enchanters without misc barter, who cannot sell soul gems
 
 ------------------------------------------------------------
 
-## R3 - Starting Spells.omwscripts
+## R3 - Starting Spells
 
 *Starting Spells*
 ```
@@ -525,15 +542,51 @@ tap energy -> absorb health [ranged]        180 -> 8                            
 
 ------------------------------------------------------------
 
-## R3 - Races & Birthsigns.esp
+## R3 - Races & Birthsigns
 
-Changes 8 races and 10 birthsigns, with 29 new `raffll_*` ability, power and
-spell records. Values are in `README - Races & Birthsigns.md`.
+Changes races and birthsigns. Values are in `README - Races & Birthsigns.md`.
+
+*Races*
+
+- Renames High Elf, Wood Elf, Dark Elf and Orc to Altmer, Bosmer, Dunmer and
+  Orsimer
+- Altmer: lowers Weakness to Fire from 50% to 25%
+- Argonian: moves the 15 skill bonus from Athletics to Spear, adds 25% Resist
+  Normal Weapons, 50 Swift Swim and a small magicka bonus, and makes Water
+  Breathing permanent
+- Bosmer: raises Beast Tongue from 5 to 15 and lowers female height
+- Imperial: makes Star of the West a constant Restore Fatigue, and Voice of the
+  Emperor charms and calms everyone around for 60s
+- Khajiit: moves the 15 skill bonus from Acrobatics to Hand To Hand, adds 25%
+  Resist Frost, Fortify Luck, Jump and Slowfall, makes Night Eye a constant 25
+  (was 50 for 30s) and doubles Eye of Fear to 60s
+- Nord: lowers Resist Frost from 100% to 75% and Resist Shock from 50% to 25%,
+  replaces Woad and Thunder Fist with Blizzard Barrier (Frost and Lightning
+  Shield)
+- Orsimer: makes Berserk drop Fortify Health and halve Fortify Attack, with a
+  harsher Agility drain
+
+*Birthsigns*
+
+- The Atronach: lowers Spell Absorption from 50% to 25%
+- The Lord: lowers Weakness to Fire from 100% to 25%, makes Blood of the North a
+  slow power (1 health per second for 10 minutes)
+- The Mage: doubles the magicka bonus from 0.5x to 1x Intelligence
+- The Ritual: merges Blessed Word and Blessed Touch into one area power, and
+  Mara's Gift also restores magicka and fatigue
+- The Serpent: makes Star-Curse a power lasting 300s instead of a 30s spell
+- The Shadow: replaces Moonshadow's 60s Invisibility with a constant 20%
+  Chameleon
+- The Steed: adds 100 Feather to Charioteer
+- The Thief: replaces Sanctuary 10 with Fortify Luck 25
+- The Tower: makes Beggar's Nose a constant ability, and Tower Key gives
+  Fortify Security 25 for 60s instead of Open 50
 
 ------------------------------------------------------------
 
 ## Load Order
 
+*Plugins*
 ```
 R3 - Core.omwscripts
 R3 - Core - Crime.esp

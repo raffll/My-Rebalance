@@ -89,7 +89,7 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 
 - Technical, no narrative and no reasoning.
 - Plugin names in sentences and bullets are bold (`**R3 - Core**`). Not in
-  headings, the plugin table or code blocks. File names stay in backticks.
+  headings or code blocks. File names stay in backticks.
 - One effect per bullet, verb first, with the change as `from A to B` or a
   multiplier. Use `Does NOT` for a change the reader would expect but that
   does not happen. Examples:
@@ -103,22 +103,29 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 
 ### Layout
 
-- `## <plugin file>` per plugin, sections separated by a 60-dash divider.
-- Order (plugin table, sections and load order): Core, its complementary
+- `## <plugin name>` per plugin (no `.omwscripts` / `.esp` extension), sections
+  separated by a 60-dash divider.
+- Order (plugin list, sections and load order): Core, its complementary
   ESPs, Potions Tiering, Spells Compensation, Enchantments Refill, Enchanters
   Soul Gems, Starting Spells, Races & Birthsigns, then Load Order,
   Requirements, Installation.
-- The intro opens with the base cost paragraph (Potions Tiering, Spells
-  Compensation and Enchantments Refill), the most important part of the
-  README.
-- Core starts with the settings menu as a block: menu heading, setting name,
-  choices in brackets for choice lists. No per-section setting lines.
+- The intro is one bullet per plugin (`**name** (Lua|ESP) does ...`), followed
+  by one sentence on compatibility: the Lua plugins except Core read records
+  and base costs from the game. No plugin table, and nothing said twice.
+- Core starts with the settings menu as nested bullets: one bullet per menu
+  group, and under it one bullet per setting with the setting name in
+  backticks, its choices in brackets and its default
+  (``  - `Health Gain` (Vanilla, 75%, 50%), default 50%``). No descriptions:
+  the sections below explain each change. The menu is followed only by
+  "All settings are on by default." and what the two presets set. No
+  per-section setting lines.
 - `###` per area. Value blocks first, then all bullets at the bottom of the
   section, in order.
 - Value blocks: name at column 1, value at column 44, record name at column 80,
   values as `vanilla -> R3`. ESP records use record ids.
-- `*Label*` above a block that needs one (`*Armorer*`, `*Scroll Prices*`).
-  Keep price and magnitude changes in separate blocks.
+- `*Label*` above every value block and table (`*Game Settings*`,
+  `*Armorer*`, `*Scroll Prices*`). Keep price and magnitude changes in
+  separate blocks.
 - Merge two value blocks with no text between them into one, keeping a blank
   line where they met.
 - Spell effect lists are grouped by magic school.
@@ -138,7 +145,8 @@ equal. Magnitude and duration are always shown.
 - Versions: `## [3.1]`, `## [3.2]`, ... Entries are grouped by plugin
   (`### R3 - Core`) in the README plugin order.
 - Tags: `[NEW]` new feature, `[CHANGE]` works differently, `[FIX]` was broken,
-  `[REMOVE]` gone. One entry per change, written like the README bullets.
+  `[REMOVE]` gone. One entry per change, written like the README bullets: only
+  what changed, no instructions or advice to the player.
 - Past entries stay as they are.
 
 ## 3. Data Sources
