@@ -24,8 +24,9 @@ $files += Get-ChildItem "README*.md" | ForEach-Object { $_.Name }
 $files += "CHANGELOG.md"
 $files += "scripts", "l10n"
 
-New-Item -ItemType Directory -Force (Split-Path $Zip) | Out-Null
-if (Test-Path $Zip) { Remove-Item $Zip }
+$BuildDir = Split-Path $Zip
+if (Test-Path $BuildDir) { Remove-Item (Join-Path $BuildDir "*") -Recurse -Force }
+New-Item -ItemType Directory -Force $BuildDir | Out-Null
 & $SevenZip a -tzip $Zip @files | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "7-Zip failed" }
 
