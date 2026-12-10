@@ -1,12 +1,3 @@
--- R3 - Core (player script): State-Based Health (Character > State-Based Health).
--- Keeps the player's maximum health equal to what the base attributes give, at
--- once when base Strength, base Endurance or the level changes:
---   (base Strength + base Endurance) / 2
---   + (level - 1) x base Endurance x fLevelUpHealthEndMult
--- Base attributes leave out Fortify, Drain and Damage effects. Fortify Health is
--- a separate modifier and stays on top. Damage taken is kept: current health
--- moves by the same amount as the maximum (at least 1, never revives).
--- Replaces Talrivian's State-Based HP Mod (mwscript, current attributes).
 local async = require('openmw.async')
 local core = require('openmw.core')
 local self = require('openmw.self')
@@ -17,13 +8,13 @@ local settings = require('scripts.R3CoreLua.settings')
 local attributes = types.Actor.stats.attributes
 local health = types.Actor.stats.dynamic.health(self)
 
-local section = storage.playerSection(settings.SECTION[settings.STATE_HEALTH])
-local enabled = section:get(settings.STATE_HEALTH) ~= false
-local last = {}   -- strength, endurance, level the last check saw
+local section = storage.playerSection(settings.sectionByKey[settings.stateHealth])
+local enabled = section:get(settings.stateHealth) ~= false
+local last = {}
 
 section:subscribe(async:callback(function(_, key)
-    if key == nil or key == settings.STATE_HEALTH then
-        enabled = section:get(settings.STATE_HEALTH) ~= false
+    if key == nil or key == settings.stateHealth then
+        enabled = section:get(settings.stateHealth) ~= false
         last = {}
     end
 end))

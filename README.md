@@ -33,40 +33,40 @@ vanilla, other rebalance mods, Tamriel Data and Tamriel Rebuilt.
 ## R3 - Core
 
 Settings are in Options > Scripts > Remastered Rebalance Redux. Restart the
-game to apply (State-Based Health applies at once).
+game to apply (Retroactive Endurance Health applies at once).
 
 - Presets
   - `Preset` (Vanilla, Rebalance)
 - Character
-  - `Health Gain` (Vanilla, 75%, 50%), default 50%
-  - `State-Based Health`
-  - `Skill Changes`
+  - `Health Gain Per Level` (Vanilla, 75%, 50%), default 50%
+  - `Retroactive Endurance Health`
+  - `Armorer & Enchant Training Adjustments`
 - Movement
   - `Movement Speed` (Vanilla, +25%, +50%), default +25%
 - Barter & Travel
   - `Merchant Gold Reset` (Hour, Day, Month), default Month
-  - `Pricier Guild Travel`
+  - `Pricier Mages Guild Travel`
 - Crime
-  - `Harsher Crime`
+  - `Bigger Bounties`
 - Factions
   - `Harder Faction Ranks`
 - Thievery
   - `Easier Pickpocket`
   - `Harder Locks`
-  - `Open Spell Changes`
+  - `Rebalanced Open Magic`
   - `Harder Traps`
 - Alchemy
   - `Weaker Potions`
-  - `Pricier Master Apparatus`
-  - `Potion Names`
+  - `Pricier Secret Master's Apparatus`
+  - `Consistent Potion Names`
 - Enchanting
   - `No Item Recharge`
   - `Easier Self-Enchanting`
   - `Hide "Not Enough Charge"`
 - Magic
-  - `Rebalanced Spell Costs`
+  - `Rebalanced Effect Costs`
   - `Stronger Elemental Shields`
-  - `Spell Names`
+  - `Fixed Spell Names`
 
 All settings are on by default. Preset sets every setting at once: Rebalance
 to the defaults, Vanilla to off or the vanilla choice.
@@ -80,8 +80,8 @@ fLevelUpHealthEndMult                       0.1         0.075       0.05
 ```
 
 - Lowers the health gained at level-up from 10% of Endurance to 7.5% or 5%
-- State-Based Health: keeps maximum health equal to (base Strength + base
-  Endurance) / 2 + level-ups x base Endurance x fLevelUpHealthEndMult, so
+- Retroactive Endurance Health: keeps maximum health equal to (base Strength +
+  base Endurance) / 2 + level-ups x base Endurance x fLevelUpHealthEndMult, so
   raising Endurance also raises the health of every earlier level
 - Updates at once when base Strength, base Endurance or the level changes,
   and keeps the damage taken
@@ -407,7 +407,7 @@ ulms juicedaw's feather                     Ulms's Juicedaw's Feather -> Ulms' J
 ## R3 - Core - Crime
 
 Complementary plugin for **R3 - Core**: dialogue and mwscript changes that Lua
-cannot make. Enable or disable it together with Crime > Harsher Crime.
+cannot make. Enable or disable it together with Crime > Bigger Bounties.
 
 *Guard Greeting*
 ```
@@ -469,7 +469,8 @@ Tier 0.1                                    base cost below 0.14
   the magnitude and duration of its grade and tier
 - Picks the tier nearest to the effect base cost
 - Sets only the duration of effects without magnitude (Paralyze, Silence,
-  Invisibility, Water Breathing, ...)
+  Invisibility, Water Breathing, ...), with the tier picked from their base cost
+  divided by 40
 - Sets only the magnitude of Damage effects
 - Does NOT tier Fire, Frost and Shock Damage, Poison, effects without duration,
   multi-effect potions or potions with a magnitude range

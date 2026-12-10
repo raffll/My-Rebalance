@@ -63,7 +63,7 @@ def main() -> int:
                     help="Folder with the tes3conv JSON exports of the masters")
     master_dir = ap.parse_args().dir
     text = open(COSTS_LUA, encoding="utf-8").read()
-    block = text.split("M.EFFECTS = {", 1)[1].split("\n}", 1)[0]
+    block = text.split("M.effects = {", 1)[1].split("\n}", 1)[0]
     r3 = {k: float(v) for k, v in re.findall(r'\["(\w+)"\] = ([\d.]+),', block)}
 
     base: dict[str, float] = {}

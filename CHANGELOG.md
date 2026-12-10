@@ -1,10 +1,11 @@
 # Changelog
 
+## [3.2]
+
+- [CHANGE] Renames several settings to clearer names
+- [REMOVE] Removes the description text shown under each setting in the settings menu
+
 ## [3.1]
 
-### R3 - Core
-
-- [NEW] State-Based Health: raising Endurance also raises the health of every
-  earlier level
-- [CHANGE] Slower Health Gain is now Health Gain (Vanilla, 75%, 50%), default
-  50% as before
+- [NEW] State-Based Health: raising Endurance also raises the health of every earlier level
+- [CHANGE] Adds a 75% choice to the health gain setting

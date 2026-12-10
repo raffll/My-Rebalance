@@ -1,7 +1,3 @@
--- Applies the R3 - Core values at startup (absolute values from data.lua).
--- Creature merchant gold (R3 - Core - Merchant Creatures.esp), the Morag Tong
--- writ script and the guard greeting (R3 - Core - Crime.esp) are not reachable
--- from Lua.
 local content = require('openmw.content')
 local storage = require('openmw.storage')
 local data = require('scripts.R3CoreLua.data')
@@ -21,7 +17,6 @@ local function try(kind, id, fn)
     end
 end
 
--- Sets magnitude/duration/area per effect index; extra list entries are ignored.
 local function setEffects(list, values)
     for i, v in ipairs(values) do
         local e = list[i]
@@ -49,17 +44,15 @@ local function apply(store, kind, values, fn)
     end
 end
 
--- Menu settings (menu.lua). Unset on the first start, before the menu script has
--- registered its defaults: the default value.
 local function setting(key, default)
     local ok, value = pcall(function()
-        return storage.playerSection(settings.SECTION[key]):get(key)
+        return storage.playerSection(settings.sectionByKey[key]):get(key)
     end)
     if ok and value ~= nil then return value end
     return default
 end
 local function baseCostsEnabled()
-    return setting(settings.BASE_COSTS, true)
+    return setting(settings.baseCosts, true)
 end
 local function setGmsts(values)
     for id, v in pairs(values) do
@@ -69,7 +62,6 @@ local function setGmsts(values)
         end)
     end
 end
--- One value group from data.GROUPS.
 local function applyGroup(g)
     if g.gmsts then setGmsts(g.gmsts) end
     if g.skills then
@@ -134,10 +126,10 @@ local function applyGroup(g)
 end
 local function onContentFilesLoaded()
     local toggled = {}
-    for _, key in ipairs(settings.TOGGLES) do toggled[key] = true end
+    for _, key in ipairs(settings.toggles) do toggled[key] = true end
     local off = {}
     local open12 = false
-    for _, g in ipairs(data.GROUPS) do
+    for _, g in ipairs(data.groups) do
         if toggled[g.key] and not setting(g.key, true) then
             off[#off + 1] = g.key
         else
@@ -148,51 +140,51 @@ local function onContentFilesLoaded()
     if #off > 0 then
         log('off in the menu, vanilla values kept: %s', table.concat(off, ', '))
     end
-    local speed = setting(settings.WALK_SPEED, data.WALK_SPEED_DEFAULT)
-    local mult = data.WALK_SPEED_MULT[speed] or data.WALK_SPEED_MULT[data.WALK_SPEED_DEFAULT]
+    local speed = setting(settings.walkSpeed, data.walkSpeedDefault)
+    local mult = data.walkSpeedMult[speed] or data.walkSpeedMult[data.walkSpeedDefault]
     if mult == 1 then
         log('movement speed: vanilla values kept')
     else
-        for id, v in pairs(data.WALK_SPEED) do
+        for id, v in pairs(data.walkSpeed) do
             try('GMST', id, function()
                 content.gameSettings.records[id] = v * mult
                 applied = applied + 1
             end)
         end
     end
-    local gain = setting(settings.HEALTH_GAIN, data.HEALTH_GAIN_DEFAULT)
-    if gain == settings.VANILLA[settings.HEALTH_GAIN] then
+    local gain = setting(settings.healthGain, data.healthGainDefault)
+    if gain == settings.vanillaValues[settings.healthGain] then
         log('health gain: vanilla value kept')
     else
-        local share = data.HEALTH_GAIN[gain] or data.HEALTH_GAIN[data.HEALTH_GAIN_DEFAULT]
+        local share = data.healthGain[gain] or data.healthGain[data.healthGainDefault]
         try('GMST', 'fLevelUpHealthEndMult', function()
             content.gameSettings.records.fLevelUpHealthEndMult = share
             applied = applied + 1
         end)
     end
-    local reset = setting(settings.BARTER_RESET, data.BARTER_RESET_DEFAULT)
-    if reset == settings.VANILLA[settings.BARTER_RESET] then
+    local reset = setting(settings.barterReset, data.barterResetDefault)
+    if reset == settings.vanillaValues[settings.barterReset] then
         log('merchant gold reset: vanilla value kept')
     else
-        local hours = data.BARTER_RESET[reset] or data.BARTER_RESET[data.BARTER_RESET_DEFAULT]
+        local hours = data.barterReset[reset] or data.barterReset[data.barterResetDefault]
         try('GMST', 'fBarterGoldResetDelay', function()
             content.gameSettings.records.fBarterGoldResetDelay = hours
             applied = applied + 1
         end)
     end
-    if setting(settings.HIDE_NO_CHARGE, true) then
-        try('GMST', data.HIDDEN_MESSAGE, function()
-            content.gameSettings.records[data.HIDDEN_MESSAGE] = ''
+    if setting(settings.hideNoCharge, true) then
+        try('GMST', data.hiddenMessage, function()
+            content.gameSettings.records[data.hiddenMessage] = ''
             applied = applied + 1
         end)
     end
     if baseCostsEnabled() then
-        apply(content.magicEffects, 'effect', data.EFFECTS, function(rec, v)
+        apply(content.magicEffects, 'effect', data.effects, function(rec, v)
             rec.baseCost = v
         end)
     else
         log('spell effect base costs: off in the menu, vanilla values kept%s',
-            open12 and ' (Open 12 kept: Open Spell Changes is on)' or '')
+            open12 and ' (Open 12 kept: Rebalanced Open Magic is on)' or '')
     end
     log('%d values applied, %d records not found, %d failed', applied, missing, failed)
 end

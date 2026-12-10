@@ -1,6 +1,3 @@
--- Sets graded single-effect potions to the R3 potion tiers at startup,
--- using the effect base costs from the loaded content files. Potion names are
--- set by R3 - Core (Alchemy > Potion Names).
 local content = require('openmw.content')
 local core = require('openmw.core')
 local tiers = require('scripts.R3PotionsLua.tiers')
@@ -9,8 +6,6 @@ local function log(fmt, ...)
     print(('[R3 - Potions Tiering] ' .. fmt):format(...))
 end
 
--- Tiers follow the effect base cost, which R3 - Core sets. Warn when it is enabled
--- after this plugin: the tiers would use vanilla costs.
 local function warnIfCoreLater()
     pcall(function()
         local files = core.contentFiles
@@ -30,7 +25,6 @@ local function onContentFilesLoaded()
             local effects = potion.effects
             if not grade or #effects ~= 1 then return end
             local e = effects[1]
-            -- Potions with a magnitude range (min ~= max) are left as they are.
             if e.magnitudeMin ~= e.magnitudeMax then return end
             local effectId = tostring(e.id):lower()
             local effect = content.magicEffects.records[effectId]

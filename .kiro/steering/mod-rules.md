@@ -68,6 +68,13 @@ Project rules for R3 (OpenMW). Spell math is in the spell conversion rules.
 - Spells shared with creatures are listed separately. A spell may appear in
   several lists.
 
+### Settings menu
+
+- Settings have a title only, no description.
+- The longest setting title in `l10n/R3Core/en.yaml` ends with one space, so
+  it does not touch the control next to it. When titles change, move the
+  space to the new longest title.
+
 ## 2. READMEs
 
 - Only the root READMEs ship with the mod: `README.md` and
@@ -142,11 +149,21 @@ equal. Magnitude and duration are always shown.
 
 - `CHANGELOG.md` (repo root) ships with the mod. Every user-visible change gets
   an entry in the same change, under the newest version heading.
-- Versions: `## [3.1]`, `## [3.2]`, ... Entries are grouped by plugin
-  (`### R3 - Core`) in the README plugin order.
+- Versions: `## [3.1]`, `## [3.2]`, ... No plugin subheadings. Entries follow
+  the README plugin order. An entry for a plugin other than R3 - Core names
+  the plugin in its sentence.
 - Tags: `[NEW]` new feature, `[CHANGE]` works differently, `[FIX]` was broken,
   `[REMOVE]` gone. One entry per change, written like the README bullets: only
   what changed, no instructions or advice to the player.
+- The tag is not part of the sentence. After it comes a full verb-first
+  sentence that says what the change does (`[REMOVE] Removes the description
+  text shown under each setting in the settings menu`), not a bare noun phrase.
+- Each entry stays on one line. Do not wrap it at 80 columns.
+- State only the change itself. Leave out context the player already knows
+  (existing choices, defaults, minor renames).
+- Each entry is one short sentence. Do not list every renamed item or value:
+  summarize (`Renames several settings to clearer names`). The README holds
+  the details.
 - Past entries stay as they are.
 
 ## 3. Data Sources

@@ -1,9 +1,7 @@
--- R3 potion tier rules.
 
 local M = {}
 
--- Column -> { {mag, dur} for Bargain, Cheap, Standard, Quality, Exclusive }.
-M.TIERS = {
+M.tiers = {
     [10]  = { { 1, 3 },   { 2, 6 },   { 3, 9 },    { 4, 12 },   { 6, 18 } },
     [5]   = { { 2, 6 },   { 3, 9 },   { 4, 12 },   { 6, 18 },   { 8, 24 } },
     [2]   = { { 3, 9 },   { 4, 12 },  { 6, 18 },   { 8, 24 },   { 10, 30 } },
@@ -13,20 +11,17 @@ M.TIERS = {
     [0.1] = { { 60, 180 }, { 80, 240 }, { 100, 300 }, { 150, 450 }, { 200, 600 } },
 }
 
-local GRADES = { b = 1, c = 2, s = 3, q = 4, e = 5 }
+local gradeByLetter = { b = 1, c = 2, s = 3, q = 4, e = 5 }
 
--- Damage family: magnitude from column 1, duration unchanged.
-M.DAMAGE = {
+M.damage = {
     damageattribute = true, damagehealth = true, damagemagicka = true,
     damagefatigue = true, damageskill = true,
 }
 
--- No-scale: never tiered.
-M.NO_SCALE = {
+M.noScale = {
     firedamage = true, frostdamage = true, shockdamage = true, poison = true,
 }
 
--- Base cost -> column, with geometric-midpoint boundaries.
 function M.column(base)
     if base >= math.sqrt(10 * 5) then return 10 end
     if base >= math.sqrt(5 * 2) then return 5 end
@@ -37,24 +32,21 @@ function M.column(base)
     return 0.1
 end
 
--- Grade index from a potion id suffix, or nil.
 function M.grade(id)
     local g = id:lower():match('_([bcsqe])$')
-    return g and GRADES[g]
+    return g and gradeByLetter[g]
 end
 
--- Target {mag, dur} for one effect; nil means leave unchanged.
--- `mag` or `dur` may be nil to keep that axis.
 function M.target(effectId, grade, effect)
-    if M.NO_SCALE[effectId] then return nil end
-    if M.DAMAGE[effectId] then
-        return M.TIERS[1][grade][1], nil
+    if M.noScale[effectId] then return nil end
+    if M.damage[effectId] then
+        return M.tiers[1][grade][1], nil
     end
     if not effect.hasDuration then return nil end
     if not effect.hasMagnitude then
-        return nil, M.TIERS[M.column(effect.baseCost / 40)][grade][2]
+        return nil, M.tiers[M.column(effect.baseCost / 40)][grade][2]
     end
-    local t = M.TIERS[M.column(effect.baseCost)][grade]
+    local t = M.tiers[M.column(effect.baseCost)][grade]
     return t[1], t[2]
 end
 

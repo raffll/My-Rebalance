@@ -1,7 +1,3 @@
--- Faction rank attribute requirements from the old R3 - Factions ESP:
--- faction id -> { [rank] = { a, b } }, changed ranks only. Applied by R3 - Core
--- (Factions > Harder Faction Ranks). Factions that are not loaded are skipped.
--- Reputation and skill requirements are left to the load order.
 return {
     ["east empire company"] = {
         [6] = { 35, 35 },

@@ -1,12 +1,6 @@
--- R3 - Starting Spells (load script).
--- Moves the starting spell flag from three spells that cost more than 30
--- magicka to existing spells of the same role that cost 5-30, so character
--- creation can pick them. Spell values are not changed. A swap is skipped when
--- either spell is missing or the old one is no longer a starting spell.
 local content = require('openmw.content')
 
--- old starting spell id -> new starting spell id
-local SWAPS = {
+local startingSpellSwaps = {
     ['exhausting touch'] = 'ironhand',
     ['feet of notorgo'] = "skylamp's shadow",
     ['tap energy'] = 'absorb health [ranged]',
@@ -18,7 +12,7 @@ end
 
 local function onContentFilesLoaded()
     local swapped, skipped, failed = 0, 0, 0
-    for oldId, newId in pairs(SWAPS) do
+    for oldId, newId in pairs(startingSpellSwaps) do
         local ok, err = pcall(function()
             local old = content.spells.records[oldId]
             local new = content.spells.records[newId]

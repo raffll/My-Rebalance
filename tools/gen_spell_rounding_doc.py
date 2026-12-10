@@ -3,7 +3,7 @@
 
 Simulates scripts/R3SpellsLua/load.lua (rules in
 .kiro/steering/spell-conversion-rules.md) over the spells in
-scripts/R3CoreLua/data.lua (EFFECTS) and spells.lua, assuming the masters' (vanilla) base costs are
+scripts/R3CoreLua/data.lua (effects) and spells.lua, assuming the masters' (vanilla) base costs are
 the loaded ones. Writes docs/generated/Spell-Duration-Conversion.md.
 
 Usage:
@@ -54,7 +54,7 @@ def effect_cost(e: dict, fx: str, base: float, dur: int) -> float:
 
 def main() -> int:
     text = open(COSTS_LUA, encoding="utf-8").read()
-    block = text.split("M.EFFECTS = {", 1)[1].split("\n}", 1)[0]
+    block = text.split("M.effects = {", 1)[1].split("\n}", 1)[0]
     r3 = {k: float(v) for k, v in re.findall(r'\["(\w+)"\] = ([\d.]+),', block)}
     ids = set(re.findall(r'^    "(.+)",$', open(SPELLS_LUA, encoding="utf-8").read(), re.M))
 

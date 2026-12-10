@@ -1,5 +1,3 @@
--- R3 - Core settings page (Options > Scripts). Values are stored permanently and
--- read by load.lua at startup, so a change applies after restarting the game.
 local I = require('openmw.interfaces')
 local async = require('openmw.async')
 local storage = require('openmw.storage')
@@ -7,67 +5,64 @@ local settings = require('scripts.R3CoreLua.settings')
 local data = require('scripts.R3CoreLua.data')
 
 I.Settings.registerPage {
-    key = settings.PAGE,
+    key = settings.page,
     l10n = 'R3Core',
-    name = 'page_name',
-    description = 'page_description',
+    name = 'pageName',
+    description = 'pageDescription',
 }
 
--- Special settings; every other key in settings.CATEGORIES is a Yes/No group
--- (settings.TOGGLES, default Yes).
 local special = {
-    [settings.BASE_COSTS] = {
-        renderer = 'checkbox', name = 'base_costs_name', description = 'base_costs_description',
+    [settings.baseCosts] = {
+        renderer = 'checkbox', name = 'baseCostsName',
         default = true,
     },
-    [settings.WALK_SPEED] = {
-        renderer = 'select', name = 'walk_speed_name', description = 'walk_speed_description',
+    [settings.walkSpeed] = {
+        renderer = 'select', name = 'walkSpeedName',
         argument = { l10n = 'R3Core', items = { 'vanilla', 'plus25', 'plus50' } },
-        default = data.WALK_SPEED_DEFAULT,
+        default = data.walkSpeedDefault,
     },
-    [settings.BARTER_RESET] = {
-        renderer = 'select', name = 'barter_reset_name', description = 'barter_reset_description',
+    [settings.barterReset] = {
+        renderer = 'select', name = 'barterResetName',
         argument = { l10n = 'R3Core', items = { 'hour', 'day', 'month' } },
-        default = data.BARTER_RESET_DEFAULT,
+        default = data.barterResetDefault,
     },
-    [settings.HIDE_NO_CHARGE] = {
-        renderer = 'checkbox', name = 'hide_no_charge_name', description = 'hide_no_charge_description',
+    [settings.hideNoCharge] = {
+        renderer = 'checkbox', name = 'hideNoChargeName',
         default = true,
     },
-    [settings.HEALTH_GAIN] = {
-        renderer = 'select', name = 'health_gain_name', description = 'health_gain_description',
+    [settings.healthGain] = {
+        renderer = 'select', name = 'healthGainName',
         argument = { l10n = 'R3Core', items = { 'vanilla', 'p75', 'p50' } },
-        default = data.HEALTH_GAIN_DEFAULT,
+        default = data.healthGainDefault,
     },
-    [settings.STATE_HEALTH] = {
-        renderer = 'checkbox', name = 'state_health_name', description = 'state_health_description',
+    [settings.stateHealth] = {
+        renderer = 'checkbox', name = 'stateHealthName',
         default = true,
     },
 }
 
 I.Settings.registerGroup {
-    key = settings.PRESET_GROUP,
-    page = settings.PAGE,
+    key = settings.presetGroup,
+    page = settings.page,
     l10n = 'R3Core',
-    name = 'cat_presets',
+    name = 'catPresets',
     order = 0,
     permanentStorage = true,
     settings = {
         {
-            key = settings.PRESET, renderer = 'select', name = 'preset_name',
-            description = 'preset_description',
-            argument = { l10n = 'R3Core', items = settings.PRESETS },
-            default = settings.PRESET_DEFAULT,
+            key = settings.preset, renderer = 'select', name = 'presetName',
+            argument = { l10n = 'R3Core', items = settings.presets },
+            default = settings.presetDefault,
         },
     },
 }
 
-local defaults = {}   -- setting key -> default (Rebalance preset)
-for order, category in ipairs(settings.CATEGORIES) do
+local defaults = {}
+for order, category in ipairs(settings.categories) do
     local list = {}
     for _, key in ipairs(category.settings) do
         local s = special[key] or {
-            renderer = 'checkbox', name = key .. '_name', description = key .. '_description',
+            renderer = 'checkbox', name = key .. 'Name',
             default = true,
         }
         s.key = key
@@ -76,7 +71,7 @@ for order, category in ipairs(settings.CATEGORIES) do
     end
     I.Settings.registerGroup {
         key = category.key,
-        page = settings.PAGE,
+        page = settings.page,
         l10n = 'R3Core',
         name = category.name,
         order = order,
@@ -85,15 +80,13 @@ for order, category in ipairs(settings.CATEGORIES) do
     }
 end
 
--- Choosing a preset writes every setting. The settings page shows the new
--- values at once. Changing a single setting later does not change the preset.
 local function applyPreset(preset)
-    for _, category in ipairs(settings.CATEGORIES) do
+    for _, category in ipairs(settings.categories) do
         local section = storage.playerSection(category.key)
         for _, key in ipairs(category.settings) do
             local value = defaults[key]
             if preset == 'vanilla' then
-                value = settings.VANILLA[key]
+                value = settings.vanillaValues[key]
                 if value == nil then value = false end
             end
             section:set(key, value)
@@ -101,8 +94,8 @@ local function applyPreset(preset)
     end
 end
 
-storage.playerSection(settings.PRESET_GROUP):subscribe(async:callback(function(_, key)
-    if key == settings.PRESET then
-        applyPreset(storage.playerSection(settings.PRESET_GROUP):get(settings.PRESET))
+storage.playerSection(settings.presetGroup):subscribe(async:callback(function(_, key)
+    if key == settings.preset then
+        applyPreset(storage.playerSection(settings.presetGroup):get(settings.preset))
     end
 end))

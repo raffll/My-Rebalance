@@ -1,25 +1,13 @@
--- R3 - Enchantments Refill (global script).
--- An item's current enchantment charge is stored on the item, its maximum is
--- computed from the enchantment record. When the maximum changes (spell effect
--- base costs, another mod), an item that was full keeps its old charge and looks
--- partly spent. This script refills such items: only those whose stored charge
--- equals the old maximum, once per object. Items with less charge (used, or
--- placed by the content files with less charge) are not touched.
---
--- Old maximum: the maximum the save was played with (saved by this script), or
--- for a new game and a save without this script, the maximum at vanilla base
--- costs with the current magnitudes.
--- Refill = set the charge to nil, stored as -1: full, following the maximum.
 local core = require('openmw.core')
 local types = require('openmw.types')
 local vanilla = require('scripts.R3CommonLua.vanilla')
 
-local VERSION = 2
-local ENCHANTED = { types.Weapon, types.Armor, types.Clothing }
+local saveVersion = 2
+local enchantedTypes = { types.Weapon, types.Armor, types.Clothing }
 
-local played = {}    -- enchantment id -> maximum this session plays with
-local oldMax = {}    -- enchantment id -> maximum before the latest change
-local done = {}      -- object id -> true, checked since the latest change
+local played = {}
+local oldMax = {}
+local done = {}
 local refilled = 0
 
 local function log(fmt, ...)
@@ -27,14 +15,12 @@ local function log(fmt, ...)
 end
 
 local function chargeMult(ench)
-    local T = core.magic.ENCHANTMENT_TYPE
-    if ench.type == T.CastOnUse then return core.getGMST('iMagicItemChargeUse') end
-    if ench.type == T.CastOnStrike then return core.getGMST('iMagicItemChargeStrike') end
+    local enchantmentType = core.magic.ENCHANTMENT_TYPE
+    if ench.type == enchantmentType.CastOnUse then return core.getGMST('iMagicItemChargeUse') end
+    if ench.type == enchantmentType.CastOnStrike then return core.getGMST('iMagicItemChargeStrike') end
     return nil
 end
 
--- MWMechanics::getEnchantmentCharge for an autocalc enchantment, with the base
--- cost and magnitudes given by baseOf(effect) and magsOf(index, effect).
 local function autocalcCharge(ench, baseOf, magsOf)
     local costMult = core.getGMST('fEffectCostMult')
     local total = 0
@@ -59,12 +45,11 @@ local function currentMax(ench)
         function(_, e) return e.magnitudeMin, e.magnitudeMax end)
 end
 
--- Maximum at vanilla base costs (new game, save without this script).
 local function vanillaMax(ench)
     if not ench.isAutocalc then return ench.charge end
     return autocalcCharge(ench,
         function(e)
-            local v = vanilla.VANILLA[tostring(e.id):lower()]
+            local v = vanilla.vanillaCosts[tostring(e.id):lower()]
             if v == nil then return e.effect.baseCost end
             return v
         end,
@@ -95,7 +80,7 @@ local function begin(saved)
 end
 
 local function enchantmentOf(item)
-    for _, t in ipairs(ENCHANTED) do
+    for _, t in ipairs(enchantedTypes) do
         if t.objectIsInstance(item) then
             local id = t.record(item).enchant
             if id and id ~= '' then return core.magic.enchantments.records[id] end
@@ -114,7 +99,6 @@ local function check(item)
         if old == nil then return end
         done[item.id] = true
         local data = types.Item.itemData(item)
-        -- -1 (never used) reads as the current maximum, which differs from old.
         if math.abs(data.enchantmentCharge - old) < 0.5 then
             data.enchantmentCharge = nil
             refilled = refilled + 1
@@ -126,7 +110,7 @@ end
 local function checkInventory(inventory)
     if next(oldMax) == nil then return end
     local ok, resolved = pcall(function() return inventory:isResolved() end)
-    if ok and not resolved then return end   -- not generated yet: items start full
+    if ok and not resolved then return end
     for _, item in ipairs(inventory:getAll()) do check(item) end
 end
 
@@ -134,13 +118,11 @@ local pending = 0
 
 return {
     engineHandlers = {
-        -- New game, or an existing save without this script: compare with the
-        -- maximum at vanilla base costs.
         onInit = function()
             pending = begin(nil)
         end,
         onLoad = function(data)
-            if data and data.version == VERSION then
+            if data and data.version == saveVersion then
                 oldMax, done = data.oldMax or {}, data.done or {}
                 pending = begin(data.played)
             else
@@ -148,9 +130,8 @@ return {
             end
         end,
         onSave = function()
-            return { version = VERSION, played = played, oldMax = oldMax, done = done }
+            return { version = saveVersion, played = played, oldMax = oldMax, done = done }
         end,
-        -- Runs after onInit (new game, first load) or onLoad (loaded save).
         onPlayerAdded = function(player)
             checkInventory(types.Actor.inventory(player))
             if pending > 0 then

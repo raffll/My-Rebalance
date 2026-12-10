@@ -17,40 +17,40 @@ All Lua plugins except [b][color=#e8c26a]R3 - Core[/color][/b] read records and 
 [line]
 
 [size=5][b][color=#6fb7e8]R3 - Core[/color][/b][/size]
-Settings are in Options > Scripts > Remastered Rebalance Redux. Restart the game to apply (State-Based Health applies at once).
+Settings are in Options > Scripts > Remastered Rebalance Redux. Restart the game to apply (Retroactive Endurance Health applies at once).
 
 • Presets
  ◦ [color=#7fd4d4]Preset[/color] (Vanilla, Rebalance)
 • Character
- ◦ [color=#7fd4d4]Health Gain[/color] (Vanilla, 75%, 50%), default 50%
- ◦ [color=#7fd4d4]State-Based Health[/color]
- ◦ [color=#7fd4d4]Skill Changes[/color]
+ ◦ [color=#7fd4d4]Health Gain Per Level[/color] (Vanilla, 75%, 50%), default 50%
+ ◦ [color=#7fd4d4]Retroactive Endurance Health[/color]
+ ◦ [color=#7fd4d4]Armorer & Enchant Training Adjustments[/color]
 • Movement
  ◦ [color=#7fd4d4]Movement Speed[/color] (Vanilla, +25%, +50%), default +25%
 • Barter & Travel
  ◦ [color=#7fd4d4]Merchant Gold Reset[/color] (Hour, Day, Month), default Month
- ◦ [color=#7fd4d4]Pricier Guild Travel[/color]
+ ◦ [color=#7fd4d4]Pricier Mages Guild Travel[/color]
 • Crime
- ◦ [color=#7fd4d4]Harsher Crime[/color]
+ ◦ [color=#7fd4d4]Bigger Bounties[/color]
 • Factions
  ◦ [color=#7fd4d4]Harder Faction Ranks[/color]
 • Thievery
  ◦ [color=#7fd4d4]Easier Pickpocket[/color]
  ◦ [color=#7fd4d4]Harder Locks[/color]
- ◦ [color=#7fd4d4]Open Spell Changes[/color]
+ ◦ [color=#7fd4d4]Rebalanced Open Magic[/color]
  ◦ [color=#7fd4d4]Harder Traps[/color]
 • Alchemy
  ◦ [color=#7fd4d4]Weaker Potions[/color]
- ◦ [color=#7fd4d4]Pricier Master Apparatus[/color]
- ◦ [color=#7fd4d4]Potion Names[/color]
+ ◦ [color=#7fd4d4]Pricier Secret Master's Apparatus[/color]
+ ◦ [color=#7fd4d4]Consistent Potion Names[/color]
 • Enchanting
  ◦ [color=#7fd4d4]No Item Recharge[/color]
  ◦ [color=#7fd4d4]Easier Self-Enchanting[/color]
  ◦ [color=#7fd4d4]Hide "Not Enough Charge"[/color]
 • Magic
- ◦ [color=#7fd4d4]Rebalanced Spell Costs[/color]
+ ◦ [color=#7fd4d4]Rebalanced Effect Costs[/color]
  ◦ [color=#7fd4d4]Stronger Elemental Shields[/color]
- ◦ [color=#7fd4d4]Spell Names[/color]
+ ◦ [color=#7fd4d4]Fixed Spell Names[/color]
 
 All settings are on by default. Preset sets every setting at once: Rebalance to the defaults, Vanilla to off or the vanilla choice.
 
@@ -58,7 +58,7 @@ All settings are on by default. Preset sets every setting at once: Rebalance to 
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
 [code]                                            Vanilla     75%         50%
 fLevelUpHealthEndMult                       0.1         0.075       0.05[/code]• Lowers the health gained at level-up from 10% of Endurance to 7.5% or 5%
-• State-Based Health: keeps maximum health equal to (base Strength + base Endurance) / 2 + level-ups x base Endurance x fLevelUpHealthEndMult, so raising Endurance also raises the health of every earlier level
+• Retroactive Endurance Health: keeps maximum health equal to (base Strength + base Endurance) / 2 + level-ups x base Endurance x fLevelUpHealthEndMult, so raising Endurance also raises the health of every earlier level
 • Updates at once when base Strength, base Endurance or the level changes, and keeps the damage taken
 • Does [b][color=#e57373]NOT[/color][/b] count Fortify, Drain or Damage Attribute effects (Fortify Health still adds on top)
 • Applies to the player only
@@ -255,7 +255,7 @@ ulms juicedaw's feather                     Ulms's Juicedaw's Feather -> Ulms' J
 [line]
 
 [size=5][b][color=#6fb7e8]R3 - Core - Crime[/color][/b][/size]
-Complementary plugin for [b][color=#e8c26a]R3 - Core[/color][/b]: dialogue and mwscript changes that Lua cannot make. Enable or disable it together with Crime > Harsher Crime.
+Complementary plugin for [b][color=#e8c26a]R3 - Core[/color][/b]: dialogue and mwscript changes that Lua cannot make. Enable or disable it together with Crime > Bigger Bounties.
 [i][b][color=#e8a35a]Guard Greeting[/color][/b][/i]
 [code]58028831233554797                           5000 -> 20000[/code][i][b][color=#e8a35a]Morag Tong Writs[/color][/b][/i]
 [code]BILL_MT_calc_legit_kills                    -1080 -> -6000[/code]• Makes guards attack on sight from a bounty of 20000 instead of 5000
@@ -289,7 +289,7 @@ Tier 0.5                                    base cost 0.32 - 0.71
 Tier 0.2                                    base cost 0.14 - 0.32
 Tier 0.1                                    base cost below 0.14[/code]• Sets every graded single-effect potion (id ending in _b, _c, _s, _q, _e) to the magnitude and duration of its grade and tier
 • Picks the tier nearest to the effect base cost
-• Sets only the duration of effects without magnitude (Paralyze, Silence, Invisibility, Water Breathing, ...)
+• Sets only the duration of effects without magnitude (Paralyze, Silence, Invisibility, Water Breathing, ...), with the tier picked from their base cost divided by 40
 • Sets only the magnitude of Damage effects
 • Does [b][color=#e57373]NOT[/color][/b] tier Fire, Frost and Shock Damage, Poison, effects without duration, multi-effect potions or potions with a magnitude range
 • Does [b][color=#e57373]NOT[/color][/b] change potion value
@@ -393,8 +393,10 @@ R3 - Races & Birthsigns.esp[/code]• Load [b][color=#e8c26a]R3 - Potions Tierin
 [line]
 
 [size=5][b][color=#6fb7e8]Changelog[/color][/b][/size]
-[code]3.1
-- [NEW] State-Based Health: raising Endurance also raises the health of every
-  earlier level
-- [CHANGE] Slower Health Gain is now Health Gain (Vanilla, 75%, 50%), default
-  50% as before[/code]
+[code]3.2
+- [CHANGE] Renames several settings to clearer names
+- [REMOVE] Removes the description text shown under each setting in the settings menu
+
+3.1
+- [NEW] State-Based Health: raising Endurance also raises the health of every earlier level
+- [CHANGE] Adds a 75% choice to the health gain setting[/code]

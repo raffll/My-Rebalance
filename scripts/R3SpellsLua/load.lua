@@ -1,32 +1,13 @@
--- Converts player spells (spells.lua) to the effect base costs the game has at startup.
--- Rules: .kiro/steering/spell-conversion-rules.md
---
--- The base costs are not set here: R3 - Core or another mod sets them, or they
--- stay vanilla. These spells were authored against vanilla, so per effect:
--- factor = vanilla base cost (vanilla.lua, every effect) / base cost in the game.
--- Factor 1 (vanilla costs) changes nothing.
--- 1. Whole change (base cost x or / a whole number) and duration x factor is a
---    whole number of seconds (at least 1): the duration is multiplied by the
---    factor. Otherwise the effect is kept as is.
--- 2. Cost, for spells that are not autocalc (autocalc spells are priced by
---    the engine from the base costs):
---      vanillaCalc = engine cost of the original spell at the vanilla base costs
---      actual      = stored spell cost
---      newCalc     = engine cost of the converted spell at the game's base costs
---      compensated = actual * newCalc / vanillaCalc
 local content = require('openmw.content')
 local core = require('openmw.core')
 local vanilla = require('scripts.R3CommonLua.vanilla')
 local spells = require('scripts.R3CommonLua.spells')
 
--- Whole when the base cost change is a whole multiple either way:
--- 1 -> 0.1 (x10) and 40 -> 80 (x2) are whole, 5 -> 8 (x1.6) is not.
 local function isWhole(f)
     local r = f >= 1 and f or 1 / f
     return math.abs(r - math.floor(r + 0.5)) < 1e-4
 end
 
--- True when x is a whole number of seconds.
 local function isClean(x)
     return math.abs(x - math.floor(x + 0.5)) < 1e-4
 end
@@ -39,8 +20,6 @@ local function near(a, b)
     return math.abs(a - b) < 1e-4
 end
 
--- Same as MWMechanics::calcEffectCost (GameSpell) plus the 1.5 on-target
--- multiplier. fEffectCostMult is left out: it cancels in the cost ratio.
 local function effectCost(p, me, base)
     local minM, maxM = 1, 1
     if me.hasMagnitude then
@@ -54,7 +33,6 @@ local function effectCost(p, me, base)
     return x
 end
 
--- Spell cost from a list of { params, effect record, base cost }.
 local function spellCost(list)
     local total = 0
     for _, t in ipairs(list) do
@@ -63,8 +41,6 @@ local function spellCost(list)
     return total
 end
 
--- R3 - Core sets the base costs when it runs before this script. Warn when it is
--- enabled after this plugin: the spells would then be left unconverted.
 local function warnIfCoreLater()
     pcall(function()
         local files = core.contentFiles
@@ -77,9 +53,8 @@ end
 local function onContentFilesLoaded()
     warnIfCoreLater()
 
-    -- Factor = vanilla base cost / base cost in the game, per effect.
     local oldBase, factor = {}, {}
-    for id, cost in pairs(vanilla.VANILLA) do
+    for id, cost in pairs(vanilla.vanillaCosts) do
         local effect = content.magicEffects.records[id]
         if effect and effect.baseCost > 0 and not near(effect.baseCost, cost) then
             oldBase[id] = cost
