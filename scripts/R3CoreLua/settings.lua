@@ -14,7 +14,7 @@ M.categories = {
     { key = 'SettingsR3CoreCrime', name = 'catCrime', settings = { 'crime' } },
     { key = 'SettingsR3CoreFactions', name = 'catFactions', settings = { 'factionRanks' } },
     { key = 'SettingsR3CoreThievery', name = 'catThievery',
-        settings = { 'pickpocket', 'locks', 'openSpells', 'traps' } },
+        settings = { 'pickpocket', 'locks', 'traps', 'openSpells' } },
     { key = 'SettingsR3CoreAlchemy', name = 'catAlchemy', settings = { 'weakerPotions', 'masterApparatus', 'potionNames' } },
     { key = 'SettingsR3CoreEnchanting', name = 'catEnchanting', settings = { 'noRecharge', 'selfEnchant', M.hideNoCharge } },
     { key = 'SettingsR3CoreMagic', name = 'catMagic', settings = { M.baseCosts, 'shields', 'spellNames' } },

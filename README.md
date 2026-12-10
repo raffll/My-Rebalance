@@ -53,8 +53,8 @@ game to apply (Retroactive Endurance Health applies at once).
 - Thievery
   - `Easier Pickpocket`
   - `Harder Locks`
-  - `Rebalanced Open Magic`
   - `Harder Traps`
+  - `Rebalanced Open Magic`
 - Alchemy
   - `Weaker Potions`
   - `Pricier Secret Master's Apparatus`
