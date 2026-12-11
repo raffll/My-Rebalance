@@ -10,9 +10,9 @@ This flags upstream changes to records you rebalanced, so you can review whether
 your tuning still makes sense against the new baseline.
 
 Usage:
-  python tools/check_vanilla_changes.py                       # Core
-  python tools/check_vanilla_changes.py --esp "R3 - Core - Crime.json"
-  python tools/check_vanilla_changes.py --backup <dir>        # pick a backup
+  python tools/spells/check_vanilla_changes.py                       # Core
+  python tools/spells/check_vanilla_changes.py --esp "R3 - Core - Crime.json"
+  python tools/spells/check_vanilla_changes.py --backup <dir>        # pick a backup
 """
 from __future__ import annotations
 

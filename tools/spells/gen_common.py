@@ -19,7 +19,7 @@ STREAM_THRESHOLD = 50 * 1024 * 1024  # 50 MB
 
 # ---------------------------------------------------------------------------
 # Per-effect axis flags (No Magnitude / No Duration).
-# Loaded from tools/effect_axis_flags.json so all generators share one source
+# Loaded from tools/spells/effect_axis_flags.json so all generators share one source
 # of truth. tes3conv does not expose the engine MGEF flags, so they live in that
 # data file.
 # ---------------------------------------------------------------------------

@@ -8,8 +8,8 @@ tes3conv syntax: `tes3conv <input> <output> --overwrite`
 (`--overwrite` writes without making numbered backups).
 
 Usage:
-  python tools/build_esps.py
-  python tools/build_esps.py --tes3conv <path>   # override exe path
+  python tools/esp/build_esps.py
+  python tools/esp/build_esps.py --tes3conv <path>   # override exe path
 """
 from __future__ import annotations
 

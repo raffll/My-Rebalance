@@ -7,7 +7,7 @@ line, list/*, code. Every line break is shown, as on Nexus.
 Reads the *.bbcode files in the repo root, writes docs/generated/<name>.html.
 
 Usage:
-  python tools/readme_to_bbcode.py && python tools/bbcode_preview.py
+  python tools/readme/readme_to_bbcode.py && python tools/readme/bbcode_preview.py
 """
 from __future__ import annotations
 import glob
@@ -16,7 +16,7 @@ import os
 import re
 import sys
 
-MOD_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOD_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GEN_DIR = os.path.join(MOD_DIR, "docs", "generated")
 SIZES = {"1": "10px", "2": "12px", "3": "14px", "4": "18px", "5": "24px", "6": "32px"}
 STYLE = """
@@ -58,7 +58,7 @@ def main() -> int:
     files = sorted(glob.glob(os.path.join(MOD_DIR, "*.bbcode")))
     os.makedirs(GEN_DIR, exist_ok=True)
     if not files:
-        print("No .bbcode files; run tools/readme_to_bbcode.py first.", file=sys.stderr)
+        print("No .bbcode files; run tools/readme/readme_to_bbcode.py first.", file=sys.stderr)
         return 1
     for path in files:
         with open(path, encoding="utf-8") as handle:

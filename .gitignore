@@ -6,8 +6,8 @@ meta.ini
 tes3conv.exe
 /tes3conv
 build/Remastered Rebalance Redux.7z
-/tools/__pycache__
-# Generated analysis docs (tools/gen_*_doc.py, find_spell_sources.py)
+/tools/**/__pycache__
+# Generated analysis docs (tools/spells/gen_*_doc.py, find_spell_sources.py)
 /docs/generated/
 # Personal reference files
 /docs/reference/

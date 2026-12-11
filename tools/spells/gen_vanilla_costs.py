@@ -7,14 +7,14 @@ R3 - Spells Compensation and R3 - Enchantments Refill compare these with the
 base costs the game has, so any mod that changes a base cost is handled.
 
 Usage:
-  python tools/gen_vanilla_costs.py --dir D:/tes3conv
+  python tools/spells/gen_vanilla_costs.py --dir D:/tes3conv
 """
 from __future__ import annotations
 import argparse
 import os
 import sys
 
-MOD_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOD_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_common as gc  # noqa: E402
 

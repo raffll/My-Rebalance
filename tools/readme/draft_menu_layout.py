@@ -10,14 +10,14 @@ the whole README as a draft (README.md itself is not touched):
 - docs/generated/README-menu-draft.html
 
 Usage:
-  py tools/draft_menu_layout.py
+  py tools/readme/draft_menu_layout.py
 """
 from __future__ import annotations
 import os
 import re
 import sys
 
-MOD_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOD_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bbcode_preview as bp  # noqa: E402
 import readme_to_bbcode as rb  # noqa: E402

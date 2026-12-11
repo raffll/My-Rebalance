@@ -13,14 +13,14 @@ Writes <name>.bbcode next to each README (committed). README.bbcode ends with
 CHANGELOG.md as a Changelog section.
 
 Usage:
-  python tools/readme_to_bbcode.py
+  python tools/readme/readme_to_bbcode.py
 """
 from __future__ import annotations
 import os
 import re
 import sys
 
-MOD_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOD_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 READMES = ["README.md", "README - Races & Birthsigns.md"]
 
 COLORS = {

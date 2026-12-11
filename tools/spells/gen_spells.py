@@ -15,7 +15,7 @@ spell plugins (shipped together, each still works on its own).
 The R3 base costs are not generated: they live in scripts/R3CoreLua/data.lua (effects).
 
 Usage:
-  python tools/gen_spells.py --dir D:/tes3conv
+  python tools/spells/gen_spells.py --dir D:/tes3conv
 """
 from __future__ import annotations
 import argparse
@@ -23,7 +23,7 @@ import json
 import os
 import sys
 
-MOD_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOD_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import find_spell_sources as fss  # noqa: E402
 import gen_common as gc  # noqa: E402
