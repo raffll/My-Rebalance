@@ -2,7 +2,7 @@
 """Convert the README files to colored Nexus Mods BBCode.
 
 Self-contained (no md2nexus). Handles the README syntax used in this repo:
-headings (#, ##, ###), 60-dash dividers, *Label* lines, fenced code blocks,
+headings (#, ##, ###, ####), 60-dash dividers, *Label* lines, fenced code blocks,
 markdown tables (shown as code blocks), bullet lists (one nested level, indented
 `  - `) with wrapped continuation lines, paragraphs wrapped at 80 columns, **bold**, `code` (as a color, no font change) and [links](https://...) inline.
 nexus_layout() turns the result into the plain-bullet Nexus layout.
@@ -59,7 +59,7 @@ def inline(text: str) -> str:
 
 
 def heading(line: str) -> str | None:
-    match = re.match(r"^(#{1,3})\s+(.*)$", line)
+    match = re.match(r"^(#{1,4})\s+(.*)$", line)
     if not match:
         return None
     level, text = len(match.group(1)), match.group(2).strip()
@@ -67,7 +67,9 @@ def heading(line: str) -> str | None:
         return f"[center][size=6][b]{color(text, 'title')}[/b][/size][/center]"
     if level == 2:
         return f"[size=5][b]{color(text, 'section')}[/b][/size]"
-    return f"[size=4][b]{color(text, 'subsection')}[/b][/size]"
+    if level == 3:
+        return f"[size=4][b]{color(text, 'subsection')}[/b][/size]"
+    return f"[size=3][b]{inline(text)}[/b][/size]"
 
 
 def is_label(line: str) -> bool:
@@ -149,7 +151,7 @@ def convert(text: str, keep_code: bool) -> str:
             out.append("[line]")
         elif heading(stripped):
             flush()
-            if stripped.startswith("### ") and out and out[-1]:
+            if stripped.startswith(("### ", "#### ")) and out and out[-1]:
                 out.append("")
             out.append(heading(stripped))
             if stripped.startswith("# "):

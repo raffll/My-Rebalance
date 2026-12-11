@@ -19,51 +19,25 @@ All Lua plugins except [b][color=#e8c26a]R3 - Core[/color][/b] read records and 
 [size=5][b][color=#6fb7e8]R3 - Core[/color][/b][/size]
 Settings are in Options > Scripts > Remastered Rebalance Redux. Restart the game to apply (Retroactive Endurance Health applies at once).
 
-• Presets
- ◦ [color=#7fd4d4]Preset[/color] (Vanilla, Rebalance)
-• Character
- ◦ [color=#7fd4d4]Health Gain Per Level[/color] (Vanilla, 75%, 50%), default 50%
- ◦ [color=#7fd4d4]Retroactive Endurance Health[/color]
- ◦ [color=#7fd4d4]Armorer & Enchant Training Adjustments[/color]
-• Movement
- ◦ [color=#7fd4d4]Movement Speed[/color] (Vanilla, +25%, +50%), default +25%
-• Barter & Travel
- ◦ [color=#7fd4d4]Merchant Gold Reset[/color] (Hour, Day, Month), default Month
- ◦ [color=#7fd4d4]Pricier Mages Guild Travel[/color]
-• Crime
- ◦ [color=#7fd4d4]Bigger Bounties[/color]
-• Factions
- ◦ [color=#7fd4d4]Harder Faction Ranks[/color]
-• Thievery
- ◦ [color=#7fd4d4]Easier Pickpocket[/color]
- ◦ [color=#7fd4d4]Harder Locks[/color]
- ◦ [color=#7fd4d4]Harder Traps[/color]
- ◦ [color=#7fd4d4]Rebalanced Open Magic[/color]
-• Alchemy
- ◦ [color=#7fd4d4]Weaker Potions[/color]
- ◦ [color=#7fd4d4]Pricier Secret Master's Apparatus[/color]
- ◦ [color=#7fd4d4]Consistent Potion Names[/color]
-• Enchanting
- ◦ [color=#7fd4d4]No Item Recharge[/color]
- ◦ [color=#7fd4d4]Easier Self-Enchanting[/color]
- ◦ [color=#7fd4d4]Hide "Not Enough Charge"[/color]
-• Magic
- ◦ [color=#7fd4d4]Rebalanced Effect Costs[/color]
- ◦ [color=#7fd4d4]Stronger Elemental Shields[/color]
- ◦ [color=#7fd4d4]Fixed Spell Names[/color]
+[size=4][b][color=#8fd18a]Presets[/color][/b][/size]
 
+[size=3][b]Preset[/b][/size]
 All settings are on by default. Preset sets every setting at once: Rebalance to the defaults, Vanilla to off or the vanilla choice.
 
-[size=4][b][color=#8fd18a]Health[/color][/b][/size]
+[size=4][b][color=#8fd18a]Character[/color][/b][/size]
+
+[size=3][b]Health Gain Per Level[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
 [code]                                            Vanilla     75%         50%
 fLevelUpHealthEndMult                       0.1         0.075       0.05[/code]• Lowers the health gained at level-up from 10% of Endurance to 7.5% or 5%
+
+[size=3][b]Retroactive Endurance Health[/b][/size]
 • Retroactive Endurance Health: keeps maximum health equal to (base Strength + base Endurance) / 2 + level-ups x base Endurance x fLevelUpHealthEndMult, so raising Endurance also raises the health of every earlier level
 • Updates at once when base Strength, base Endurance or the level changes, and keeps the damage taken
 • Does [b][color=#e57373]NOT[/color][/b] count Fortify, Drain or Damage Attribute effects (Fortify Health still adds on top)
 • Applies to the player only
 
-[size=4][b][color=#8fd18a]Skills[/color][/b][/size]
+[size=3][b]Armorer & Enchant Training Adjustments[/b][/size]
 [i][b][color=#e8a35a]Armorer[/color][/b][/i]
 [code]Governing Attribute                         Strength -> Endurance
 Successful Repair                           0.4 -> 1.0[/code][i][b][color=#e8a35a]Enchant[/color][/b][/i]
@@ -72,6 +46,8 @@ Successful Repair                           0.4 -> 1.0[/code][i][b][color=#e8a35
 • Lowers Enchant experience per recharge by 2.5x
 
 [size=4][b][color=#8fd18a]Movement[/color][/b][/size]
+
+[size=3][b]Movement Speed[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
 [code]                                            Vanilla     +25%        +50%
 fMinWalkSpeed                               100         125         150
@@ -80,16 +56,20 @@ fMinWalkSpeedCreature                       5           6.25        7.5
 fMaxWalkSpeedCreature                       300         375         450[/code]• Raises walk, run and swim speed by 25% or 50% for everyone
 • Does [b][color=#e57373]NOT[/color][/b] change levitation speed
 
-[size=4][b][color=#8fd18a]Barter[/color][/b][/size]
+[size=4][b][color=#8fd18a]Barter & Travel[/color][/b][/size]
+
+[size=3][b]Merchant Gold Reset[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
 [code]                                            Hour        Day         Month
 fBarterGoldResetDelay                       1           24          720[/code]• Makes merchant gold reset every hour, every day (vanilla) or every 30 days (default)
 
-[size=4][b][color=#8fd18a]Travel[/color][/b][/size]
+[size=3][b]Pricier Mages Guild Travel[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
 [code]fMagesGuildTravel                           10 -> 50[/code]• Raises the price of guild guide travel by 5x
 
 [size=4][b][color=#8fd18a]Crime[/color][/b][/size]
+
+[size=3][b]Bigger Bounties[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
 [code]iCrimeKilling                               1000 -> 5000
 iCrimeAttack                                40 -> 1000
@@ -102,6 +82,8 @@ iDaysinPrisonMod                            100 -> 500[/code]• Raises bounties
 • Reduces prison time for theft from 1 day per 100 gold to 1 day per 500 gold
 
 [size=4][b][color=#8fd18a]Factions[/color][/b][/size]
+
+[size=3][b]Harder Faction Ranks[/b][/size]
 [i][b][color=#e8a35a]Favoured Attribute Requirements[/color][/b][/i]
 [code]Rank 6 attributes                           31 -> 35
 Rank 7 attributes                           32 -> 40
@@ -111,24 +93,19 @@ Rank 10 attributes                          35 -> 55[/code]• Raises the favour
 • Does [b][color=#e57373]NOT[/color][/b] change skill or reputation requirements
 • Covers the ten joinable vanilla factions and the East Empire Company (rank 9 needs 55)
 
-[size=4][b][color=#8fd18a]Pickpocket[/color][/b][/size]
+[size=4][b][color=#8fd18a]Thievery[/color][/b][/size]
+
+[size=3][b]Easier Pickpocket[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
 [code]iPickMaxChance                              75 -> 100
 fPickPocketMod                              0.3 -> 0.001[/code]• Raises the pickpocket chance cap from 75% to 100%
 • Lowers the item value penalty from 3 to 0.01 points per gold
 
-[size=4][b][color=#8fd18a]Lockpicking[/color][/b][/size]
+[size=3][b]Harder Locks[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
-[code]fPickLockMult                               -1 -> -1.25[/code][i][b][color=#e8a35a]Spell Effects[/color][/b][/i]
-[code]Open                                        6 -> 12[/code][i][b][color=#e8a35a]Spell Magnitudes[/color][/b][/i]
-[code]ondusi's open door                          50 -> 40                            Ondusi's Open Door
-strong open                                 50 -> 60                            Strong Open
-great open                                  50 -> 80                            Great Open[/code][i][b][color=#e8a35a]Scroll Prices[/color][/b][/i]
-[code]sc_ondusisunhinging                         73 -> 173                           Scroll of Ondusi's Unhinging[/code][i][b][color=#e8a35a]Scroll Magnitudes[/color][/b][/i]
-[code]sc_ekashslocksplitter_en                    100 -> 80-100                       Scroll of Ekash's Lock Splitter[/code]• Makes locks 25% more difficult to pick
-• Nerfs Open spells, scrolls and enchantments: each point of Open costs twice the magicka, so opening the same lock needs about twice as much
+[code]fPickLockMult                               -1 -> -1.25[/code]• Makes locks 25% more difficult to pick
 
-[size=4][b][color=#8fd18a]Traps[/color][/b][/size]
+[size=3][b]Harder Traps[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
 [code]fTrapCostMult                               0 -> -0.75[/code][i][b][color=#e8a35a]Common Trap Costs[/color][/b][/i]
 [code]trap_fire00                                 3 -> 8                              Fire Trap
@@ -144,13 +121,30 @@ trap_shock_killer                           5 -> 88                             
 trap_poison_killer                          16 -> 169                           Master Poison Trap[/code]• Makes traps more difficult to disarm, more so for stronger traps
 • Raises the spell cost of common traps to match their strength (vanilla costs were far too low)
 
+[size=3][b]Rebalanced Open Magic[/b][/size]
+[i][b][color=#e8a35a]Spell Effects[/color][/b][/i]
+[code]Open                                        6 -> 12[/code][i][b][color=#e8a35a]Spell Magnitudes[/color][/b][/i]
+[code]ondusi's open door                          50 -> 40                            Ondusi's Open Door
+strong open                                 50 -> 60                            Strong Open
+great open                                  50 -> 80                            Great Open[/code][i][b][color=#e8a35a]Scroll Prices[/color][/b][/i]
+[code]sc_ondusisunhinging                         73 -> 173                           Scroll of Ondusi's Unhinging[/code][i][b][color=#e8a35a]Scroll Magnitudes[/color][/b][/i]
+[code]sc_ekashslocksplitter_en                    100 -> 80-100                       Scroll of Ekash's Lock Splitter[/code]• Nerfs Open spells, scrolls and enchantments: each point of Open costs twice the magicka, so opening the same lock needs about twice as much
+
 [size=4][b][color=#8fd18a]Alchemy[/color][/b][/size]
+
+[size=3][b]Weaker Potions[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
-[code]fPotionStrengthMult                         0.5 -> 0.25[/code][i][b][color=#e8a35a]Apparatus Prices[/color][/b][/i]
+[code]fPotionStrengthMult                         0.5 -> 0.25[/code]• Halves the magnitude, duration and value of self-made potions
+
+[size=3][b]Pricier Secret Master's Apparatus[/b][/size]
+[i][b][color=#e8a35a]Apparatus Prices[/color][/b][/i]
 [code]apparatus_sm_mortar_01                      6000 -> 30000                       Secret Master's Mortar & Pestle
 apparatus_sm_alembic_01                     1600 -> 8000                        Secret Master's Alembic
 apparatus_sm_calcinator_01                  3200 -> 16000                       Secret Master's Calcinator
-apparatus_sm_retort_01                      1000 -> 5000                        Secret Master's Retort[/code][i][b][color=#e8a35a]Potion Names[/color][/b][/i]
+apparatus_sm_retort_01                      1000 -> 5000                        Secret Master's Retort[/code]• Raises the price of Secret Master's apparatus by 5x
+
+[size=3][b]Consistent Potion Names[/b][/size]
+[i][b][color=#e8a35a]Potion Names[/color][/b][/i]
 [code]Bargain Damage Agility Potion               Bargain Damage Agility
 Bargain Damage Fatigue Potion               Bargain Damage Fatigue
 Bargain Damage Health Potion                Bargain Damage Health
@@ -184,22 +178,26 @@ Standard Potion of Frost Shield             Standard Frost Shield
 Standard Potion of Invisibility             Standard Invisibility
 Standard Restore Health Potion              Standard Restore Health
 Standard Potion of Restore Luck             Standard Restore Luck
-Standard Restore Magicka Potion             Standard Restore Magicka[/code]• Halves the magnitude, duration and value of self-made potions
-• Raises the price of Secret Master's apparatus by 5x
-• Renames graded potions to [color=#7fd4d4]Grade Effect[/color] (Bargain Fire Shield instead of Bargain Potion of Fire Shield) and fixes misspelled potion names
+Standard Restore Magicka Potion             Standard Restore Magicka[/code]• Renames graded potions to [color=#7fd4d4]Grade Effect[/color] (Bargain Fire Shield instead of Bargain Potion of Fire Shield) and fixes misspelled potion names
 
-[size=4][b][color=#8fd18a]Enchant[/color][/b][/size]
+[size=4][b][color=#8fd18a]Enchanting[/color][/b][/size]
+
+[size=3][b]No Item Recharge[/b][/size]
 [i][b][color=#e8a35a]Game Settings[/color][/b][/i]
-[code]fMagicItemRechargePerSecond                 0.05 -> 0
-fEnchantmentChanceMult                      3 -> 0.6
-sMagicInsufficientCharge                    "Item does not have enough charge." -> ""[/code]• Stops magic items from recharging naturally over time (you will need to use soul gems)
-• Lowers the self-enchant chance penalty per enchant point from 3 to 0.6
-• Hides the "not enough charge" message
+[code]fMagicItemRechargePerSecond                 0.05 -> 0[/code]• Stops magic items from recharging naturally over time (you will need to use soul gems)
+
+[size=3][b]Easier Self-Enchanting[/b][/size]
+[i][b][color=#e8a35a]Game Settings[/color][/b][/i]
+[code]fEnchantmentChanceMult                      3 -> 0.6[/code]• Lowers the self-enchant chance penalty per enchant point from 3 to 0.6
+
+[size=3][b]Hide "Not Enough Charge"[/b][/size]
+[i][b][color=#e8a35a]Game Settings[/color][/b][/i]
+[code]sMagicInsufficientCharge                    "Item does not have enough charge." -> ""[/code]• Hides the "not enough charge" message
 
 [size=4][b][color=#8fd18a]Magic[/color][/b][/size]
-[i][b][color=#e8a35a]Game Settings[/color][/b][/i]
-[code]fElementalShieldMult                        0.1 -> 1
-sEffectSlowFall                             SlowFall -> Slowfall[/code][i][b][color=#e8a35a]Spell Effect Base Costs: Alteration[/color][/b][/i]
+
+[size=3][b]Rebalanced Effect Costs[/b][/size]
+[i][b][color=#e8a35a]Spell Effect Base Costs: Alteration[/color][/b][/i]
 [code]Burden                                      1 -> 0.1
 Feather                                     1 -> 0.1
 Lock                                        2 -> 24
@@ -237,7 +235,15 @@ Resist Magicka                              2 -> 0.5
 Resist Poison                               2 -> 0.5
 Resist Shock                                2 -> 0.5
 Restore Attribute                           1 -> 8
-Restore Fatigue                             1 -> 2.5[/code][i][b][color=#e8a35a]Spell Names[/color][/b][/i]
+Restore Fatigue                             1 -> 2.5[/code]• Changes the magicka cost of every spell, scroll and enchantment that uses these effects
+
+[size=3][b]Stronger Elemental Shields[/b][/size]
+[i][b][color=#e8a35a]Game Settings[/color][/b][/i]
+[code]fElementalShieldMult                        0.1 -> 1[/code]• Makes elemental shields hit attackers 10x harder
+
+[size=3][b]Fixed Spell Names[/b][/size]
+[i][b][color=#e8a35a]Game Settings[/color][/b][/i]
+[code]sEffectSlowFall                             SlowFall -> Slowfall[/code][i][b][color=#e8a35a]Spell Names[/color][/b][/i]
 [code]burden of sin                               Burden of Sin -> Great Burden of Sin
 fire_fathasa_unique                         Fire Barrier -> Fathasa's Fire Barrier
 frost_shield                                Frost Shield -> Weak Frost Shield
@@ -246,9 +252,7 @@ lightning shield                            Lightning Shield -> Shock Shield
 masterful transcendant wisdom               Masterful Transcendant Wisdom -> Masterful Transcendent Wisdom
 rest of st. merris                          Rest of St. Merris -> Rest of St. Meris
 shock shield                                Shock Shield -> Lightning Shield
-ulms juicedaw's feather                     Ulms's Juicedaw's Feather -> Ulms' Juicedaw Feather[/code]• Changes the magicka cost of every spell, scroll and enchantment that uses these effects
-• Makes elemental shields hit attackers 10x harder
-• Renames six spells so their names are consistent and unique
+ulms juicedaw's feather                     Ulms's Juicedaw's Feather -> Ulms' Juicedaw Feather[/code]• Renames six spells so their names are consistent and unique
 • Fixes three misspelled spell names
 • Renames the SlowFall effect to Slowfall
 
